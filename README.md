@@ -55,7 +55,7 @@ Il file generato è `cv.pdf`. Dopo ogni modifica:
 3. eseguire lo script delle metriche e richiedere esito positivo;
 4. controllare `cv.log` per nuovi `Overfull` o `Underfull`;
 5. ispezionare il PDF a pagina intera e con zoom sui due margini inferiori,
-   sulle intestazioni e sui link.
+   sulle intestazioni, sui link, sulle tabelle e sulle barre delle lingue.
 
 Controllo rapido del numero di pagine nel log:
 
@@ -82,8 +82,8 @@ essere riproducibile a partire da `cv.tex`.
 La sidebar è definita in `\cvsidecontent` e contiene:
 
 - profilo sintetico;
-- soft skills;
 - competenze tecniche;
+- corsi e attestati;
 - lingue;
 - pubblicazioni.
 
@@ -96,16 +96,88 @@ Il corpo principale è definito in `\cvmaincontent` e contiene:
 Componenti semantici principali:
 
 ```tex
-\entry{Ruolo}{Periodo}{Azienda con eventuale \cvlink}{Luogo}{Descrizione}
+\jobentry{Ruolo}{Periodo}{Azienda con eventuale \cvlink}{Luogo}{\item ... \item ...}
+\entry{Titolo di studio}{Periodo}{Ateneo}{Luogo}{Descrizione}
 \awardentry{Organizzazione e luogo}{Premio e data}{Descrizione}
 \publication{URL}{\pubicon}{Titolo}
 \skillgroup{Titolo}{Contenuto}
-\langbar{Lingua}{Livello}{Lunghezza barra}
+\languagelevel{Lingua}{Livello QCER}
 ```
 
 Usare questi componenti invece di inserire spazi o coordinate locali. Le
 pubblicazioni usano `\pubbreak` per suggerire interruzioni controllate senza
 introdurre ritorni a capo rigidi nel testo ricercabile.
+
+## Linee guida grafiche
+
+### Gerarchia e disposizione
+
+Mantenere una pagina A4 con intestazione orizzontale, foto a sinistra e due
+colonne su fondo bianco. Allineare il lato destro della foto all'asse della
+cornice. Il nome e il ruolo professionale restano centrati rispetto alla
+colonna principale. Conservare il margine esterno di 3 mm e la stessa distanza
+fra la cornice e il testo delle due colonne.
+
+I titoli delle esperienze sono il primo elemento da leggere dopo l'intestazione.
+Usare Montserrat in grassetto a 13,1 pt per i ruoli e 11,6 pt per le intestazioni
+laterali. Mantenere le date allineate a destra e i punti elenco rientrati in
+modo uniforme. La colonna sinistra raccoglie informazioni di supporto.
+
+### Colori e linee
+
+| Elemento | Colore | Spessore o dimensione |
+|---|---|---|
+| Fascia superiore | `cvteal` · `#028194` | 36,1 mm di altezza |
+| Cornice laterale e linee dei titoli principali | `cvteal` | `\mainsectionrulethickness` · 1,30 pt |
+| Divisori tra esperienze e tra colonne delle competenze | `cvteal` | 0,42 pt |
+| Titoli dei ruoli e sottogruppi | `cvink` · `#1C323B` | Grassetto |
+| Testo descrittivo | `cvtext` · `#3C454A` | Corpo di circa 10 pt |
+| Barre delle lingue | `cvteal` su `cvtrack` · `#DDE3E5` | 1 mm di altezza |
+
+Lasciare visibile il bianco della pagina dentro e fuori dalla cornice.
+La parte superiore della cornice e i due angoli arrotondati devono rimanere
+liberi da testo. Modificare lo spessore delle linee principali in un solo
+punto, tramite `\mainsectionrulethickness`.
+
+### Tabelle delle competenze
+
+Ogni gruppo in **SKILLS** usa una tabella larga quanto il testo della colonna.
+La prima colonna è allineata a sinistra, l'ultima a destra e l'eventuale colonna
+centrale è centrata. Il comando `\skillsep` inserisce una linea verticale sottile.
+Lo spazio elastico si distribuisce ai due lati di ogni linea.
+
+```tex
+\skillgroup{Avionics \& robotics}{%
+  \skilltable{ArduPilot \skillsep QGroundControl\\
+              ROS       \skillsep Sensor fusion}}
+
+\skillgroup{Programming \& tools}{%
+  \skilltable[lcccr]{Python  \skillsep C/C++ \skillsep scikit-learn\\
+                     Arduino \skillsep C\#   \skillsep Linux (Debian)}}
+```
+
+Usare due colonne per i nomi lunghi e tre per i termini brevi. Nella specifica
+`lcr` o `lcccr` anche ogni separatore occupa una colonna. Raggruppare i nomi
+più lunghi nella stessa colonna e tenere interi i nomi dei prodotti. In caso
+di affollamento, ridistribuire le voci o aggiungere una riga. Verificare che
+le linee restino continue e che ci sia aria tra ciascuna linea e il testo.
+
+### Lingue e livelli QCER
+
+Ogni riga presenta il nome della lingua, la barra e il livello in grassetto.
+Usare ad esempio `\languagelevel{English}{C1}`. Il livello determina il
+riempimento sulla scala ordinata dei sei livelli QCER.
+
+| Livello | A1 | A2 | B1 | B2 | C1 | C2 |
+|---|---|---|---|---|---|---|
+| Frazione della barra | 1/6 | 2/6 | 3/6 | 4/6 | 5/6 | 6/6 |
+
+La frazione indica la posizione nella scala. Il livello scritto resta il
+riferimento anche nella stampa in bianco e nero. Riservare 15 mm al nome
+e 6,5 mm al livello. La barra occupa la larghezza residua, circa 28,2 mm,
+ed è centrata sull'altezza delle maiuscole. Se cambia la lingua più lunga,
+regolare `\cvlangnamewidth` per tutte le righe insieme. Mantenere identici
+gli estremi delle tracce e l'allineamento dei livelli.
 
 ## Vincoli verificati automaticamente
 
@@ -117,6 +189,9 @@ Le verifiche coprono:
 
 - simmetria dei margini esterni;
 - distanza coerente tra la cornice della sidebar e le due colonne;
+- uguale spessore della cornice e delle linee dei titoli principali;
+- larghezza delle tabelle delle competenze pari alla larghezza utile;
+- larghezza uniforme delle barre e riempimento proporzionale al livello QCER;
 - corrispondenza tra top, bottom e altezze utili;
 - riempimento verticale esatto della sidebar;
 - riempimento verticale esatto della colonna principale;
@@ -131,6 +206,10 @@ Le verifiche coprono:
 Metriche principali:
 
 - `page_margin_*`, `column_gutter_*`: margini e gutter orizzontali;
+- `sidebar_rule_delta_pt` misura lo scarto fra gli spessori della cornice e dei titoli.
+- `skill_table_width_delta_pt` confronta ciascuna tabella con la larghezza disponibile.
+- `language_track_width_pt`, `language_fill_width_pt` e `language_level_pt` riportano
+  larghezza totale, larghezza colorata e indice del livello da 1 a 6.
 - `main_auto_gap_*`: distribuzione verticale del corpo principale;
 - `sidebar_auto_gap_*`: distribuzione verticale della sidebar;
 - `sidebar_auto_publication_gap_*`: spaziatura specifica delle pubblicazioni;
@@ -153,8 +232,9 @@ coordinate assolute locali finché esiste un controllo dedicato.
 - `\cvphotomarginvalue`: margine esterno condiviso.
 - `\cvsidecolumnbasewidthvalue`, `\cvmaincolumnbasewidthvalue`: larghezze base
   delle colonne.
-- `\cvsidebarframerulewidthvalue`: spessore della cornice; l'incremento viene
-  compensato simmetricamente sulle due colonne.
+- `\cvsidebarframerulewidthvalue` converte automaticamente in millimetri lo
+  spessore di `\mainsectionrulethickness`. Le colonne compensano la variazione
+  in parti uguali.
 - `\cvsidebarframetopvalue`, `\cvsideframetopinsetvalue`,
   `\cvcontentbottom`: limiti verticali utili.
 
@@ -165,7 +245,7 @@ coordinate assolute locali finché esiste un controllo dedicato.
   somma deve restare pari a `1`.
 - `\cvsidepublicationgapfactor`: rapporto tra gap delle pubblicazioni e gap
   ordinari della sidebar.
-- `\cvaboutheadingcontenttrim`, `\cvsoftskillheadingcontenttrim`,
+- `\cvaboutheadingcontenttrim`,
   `\cvpublicationheadingtoptrim`, `\cvpublicationheadingcontenttrim`:
   micro-correzioni visive locali.
 
@@ -181,10 +261,13 @@ coordinate assolute locali finché esiste un controllo dedicato.
 
 ### Elementi speciali
 
-- `\cvsoftskilltriangleheightvalue`, `\cvsoftskilltriangletopvalue`,
-  `\cvsoftskilltrianglebasevalue`: geometria del triangolo soft skills.
-- `\cvskillphysicssep`, `\cvskillcprogsep`, `\cvskillmodelingsep`: separazione
-  delle colonne nelle tabelle delle competenze.
+- `\cvjobtitle` e `\cveducationtitle` regolano separatamente i caratteri dei
+  ruoli e dei titoli di studio.
+- `\cvskillgroupvspace` regola lo spazio sotto le intestazioni dei gruppi di
+  competenze e dei corsi.
+- `\cvthinrulewidth` regola lo spessore dei divisori fra le voci e nelle tabelle.
+- `\cvlangnamewidth`, `\cvlanggradewidth` e `\cvlangbarheight` regolano le
+  due colonne di testo e l'altezza della barra delle lingue.
 - `\pubiconwidth`, `\pubiconboxwidth`, `\pubicongap`,
   `\publinkiconsize`, `\publineheight`: pubblicazioni.
 - `\orcidboxwidth`, `\orcidartsize`, `\orcidurl`: icona e link ORCID.

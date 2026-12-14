@@ -19,10 +19,9 @@
 \usetikzlibrary{calc}
 
 \definecolor{cvteal}{RGB}{2,129,148}
-\definecolor{cvbg}{RGB}{237,237,237}
-\definecolor{cvtext}{RGB}{84,84,84}
-\definecolor{cvlight}{RGB}{196,196,196}
-\definecolor{cvorcid}{RGB}{166,206,57}
+\definecolor{cvtrack}{RGB}{221,227,229}
+\definecolor{cvink}{RGB}{28,50,59}
+\definecolor{cvtext}{RGB}{60,69,74}
 
 \graphicspath{{FIGURES/}}
 \pagestyle{empty}
@@ -30,7 +29,11 @@
 \setlength{\fboxsep}{0pt}
 \pdfpagewidth=210.079mm
 \pdfpageheight=297.127mm
-\hypersetup{colorlinks=true,urlcolor=cvteal,linkcolor=cvteal}
+\hypersetup{
+  pdftitle={Fabio Vulpi - Curriculum Vitae},
+  pdfauthor={Fabio Vulpi},
+  colorlinks=true,urlcolor=cvteal,linkcolor=cvteal
+}
 
 % Layout calibration notes:
 % - The design intentionally uses absolute TikZ coordinates to mirror the
@@ -46,10 +49,12 @@
 \newcommand{\cvpagewidthvalue}{210.079}
 \newcommand{\cvpageheightvalue}{297.127}
 \newcommand{\cvphotomarginvalue}{3.00}
-\newcommand{\cvsidecolumnbasewidthvalue}{55.0}
-\newcommand{\cvmaincolumnbasewidthvalue}{144.58}
+\newcommand{\cvsidecolumnbasewidthvalue}{49.50}
+\newcommand{\cvmaincolumnbasewidthvalue}{150.08}
+\newlength{\mainsectionrulethickness}
+\setlength{\mainsectionrulethickness}{1.30pt}
 \newcommand{\cvsidebarframerulebasewidthvalue}{0.78}
-\newcommand{\cvsidebarframerulewidthvalue}{1.00}
+\pgfmathsetmacro{\cvsidebarframerulewidthvalue}{\mainsectionrulethickness/1mm}
 \pgfmathsetmacro{\cvsidebarframehalfwidthincreasevalue}{0.5*(\cvsidebarframerulewidthvalue-\cvsidebarframerulebasewidthvalue)}
 \pgfmathsetmacro{\cvsidecolumnwidthvalue}{\cvsidecolumnbasewidthvalue-\cvsidebarframehalfwidthincreasevalue}
 \pgfmathsetmacro{\cvmaincolumnwidthvalue}{\cvmaincolumnbasewidthvalue-\cvsidebarframehalfwidthincreasevalue}
@@ -75,7 +80,7 @@
 \setlength{\cvpaperwidth}{\cvpagewidthvalue mm}
 \setlength{\cvpaperheight}{\cvpageheightvalue mm}
 \setlength{\cvpagemargin}{\cvphotomarginvalue mm}
-\setlength{\cvsidebarframerulewidth}{\cvsidebarframerulewidthvalue mm}
+\setlength{\cvsidebarframerulewidth}{\mainsectionrulethickness}
 \setlength{\cvcolumnrulewidth}{\cvsidebarframerulewidth}
 \setlength{\cvsidecolumnleft}{\cvsidecolumnxvalue mm}
 \setlength{\cvsidecolumnright}{\cvsidecolumnrightvalue mm}
@@ -169,53 +174,48 @@
 \newcommand{\cvsidepublicationgapfactor}{1.08}
 \newcommand{\cvsidebodyfontsize}{10.15}
 \newcommand{\cvsidebodybaselineskip}{12.75}
-\newcommand{\cvskillbodybaselineskip}{11.8}
-\newcommand{\cvsoftskilltriangleheightvalue}{15.8}
-\newcommand{\cvsoftskilltriangletopvalue}{1.50}
-\newcommand{\cvsoftskilltrianglebasevalue}{12.35}
-\newcommand{\cvsoftskilltrianglerule}{0.42pt}
+\newcommand{\cvskillbodybaselineskip}{12.2}
 % Fixed visual trims compensate the top line boxes of the following content
 % objects.  The measured spacing itself remains \cvsideobjectgap; these trims
 % only make selected heading/content visual whitespace match that shared gap.
 \newcommand{\cvaboutheadingcontenttrim}{-1.10mm}
-\newcommand{\cvsoftskillheadingcontenttrim}{0pt}
 \newcommand{\cvpublicationheadingtoptrim}{1.15mm}
 \newcommand{\cvpublicationheadingcontenttrim}{-2.15mm}
-\newcommand{\cvskillgroupvspace}{\cvsidegap}
-\newcommand{\cvskillrowgap}{0.22mm}
-\newcommand{\cvlangbarvspace}{\cvskillrowgap}
-\newcommand{\cvlangentryvspace}{\cvskillrowgap}
+\newcommand{\cvskillgroupvspace}{\vspace{0.65mm}}
+\newcommand{\cvthinrulewidth}{0.42pt}
+\newsavebox{\cvskilltablebox}
+\newcommand{\cvlangnamewidth}{15mm}
+\newcommand{\cvlanggradewidth}{6.5mm}
+\newcommand{\cvlangbarheight}{1mm}
+\newlength{\cvlangtrack}
+\newlength{\cvlangfill}
 \newcommand{\cvsidepubentrygap}{\cvsidepublicationgap}
 \newcommand{\cvsidecolumnwidth}{\cvsidecolumnwidthvalue mm}
-\newcommand{\cvskillseparator}[1]{\hspace{#1}\vrule\hspace{#1}}
-\newcommand{\cvskillphysicssep}{5.00mm}
-\newcommand{\cvskillcprogsep}{2.80mm}
-\newcommand{\cvskillmodelingsep}{4.75mm}
 \newcommand{\cvmaincolumnwidth}{\cvmaincolumnwidthvalue mm}
-\newcommand{\sideheadingfontsize}{14.8}
-\newcommand{\sideheadingbaselineskip}{15.6}
-\newcommand{\sidearrowheight}{5.00mm}
-\newcommand{\sidearrowboxwidth}{5.45mm}
+\newcommand{\sideheadingfontsize}{11.6}
+\newcommand{\sideheadingbaselineskip}{13.0}
+\newcommand{\sidearrowheight}{3.25mm}
+\newcommand{\sidearrowboxwidth}{3.6mm}
 \newcommand{\sidearrowxshift}{0.15mm}
 \newcommand{\sidearrowtrimleft}{59.37bp}
 \newcommand{\sidearrowtrimbottom}{190.74bp}
 \newcommand{\sidearrowtrimright}{59.37bp}
 \newcommand{\sidearrowtrimtop}{174.74bp}
-\newcommand{\pubiconwidth}{5.25mm}
-\newcommand{\pubiconboxwidth}{5.95mm}
-\newcommand{\pubicongap}{1.28mm}
-\newcommand{\sideheadingtextoffset}{7.55mm}
+\newcommand{\pubiconwidth}{4.3mm}
+\newcommand{\pubiconboxwidth}{4.4mm}
+\newcommand{\pubicongap}{1.10mm}
+\newcommand{\sideheadingtextoffset}{5.5mm}
 \newcommand{\sideheadinggap}{\dimexpr\sideheadingtextoffset-\sidearrowboxwidth\relax}
 \newcommand{\pubheadinggap}{\dimexpr\pubiconboxwidth+\pubicongap-\orcidboxwidth\relax}
 \newcommand{\cvsidebarframeleftvalue}{-9.32}
 \newcommand{\cvsidebarframerightvalue}{\cvcolumnrulexvalue}
 \newcommand{\cvsidebarframebottomvalue}{293.64}
-\newcommand{\cvsidebarframeradius}{5.3mm}
+\newcommand{\cvsidebarframeradius}{3.5mm}
 \newcommand{\cvsidebarframecutleftvalue}{-0.45}
 \newcommand{\cvsidebarframecutrightvalue}{7.20}
 \newcommand{\cvsidebarframecutrisevalue}{1.50}
 \newcommand{\cvsidebarframecutdropvalue}{5.40}
-\newcommand{\publinkiconsize}{4.86mm}
+\newcommand{\publinkiconsize}{3.95mm}
 \newcommand{\pubiconartwidth}{\publinkiconsize}
 \newcommand{\pubiconartxshift}{0pt}
 \newcommand{\pubiconartyshift}{0pt}
@@ -223,20 +223,19 @@
 \newcommand{\pubicontrimbottom}{0bp}
 \newcommand{\pubicontrimright}{0bp}
 \newcommand{\pubicontrimtop}{0bp}
-\newcommand{\orcidboxwidth}{5.45mm}
-\newcommand{\orcidartsize}{5.18mm}
+\newcommand{\orcidboxwidth}{3.90mm}
+\newcommand{\orcidartsize}{3.85mm}
 \newcommand{\orcidurl}{https://orcid.org/0000-0002-0216-8398}
 \newcommand{\orcidtrimleft}{0bp}
 \newcommand{\orcidtrimbottom}{0bp}
 \newcommand{\orcidtrimright}{0bp}
 \newcommand{\orcidtrimtop}{0bp}
 \newcommand{\pubtextwidth}{\dimexpr\cvsidecolumnwidth-\pubiconboxwidth-\pubicongap\relax}
-\newcommand{\publineheight}{13.85}
+\newcommand{\publineheight}{12.25}
 \newcommand{\pubentrygap}{\cvsidepubentrygap}
 \newcommand{\pubboxvisualtoptrim}{0.04mm}
 \newcommand{\pubboxvisualbottomtrim}{0.12mm}
 \newlength{\sectiontitlegap}
-\newlength{\mainsectionrulethickness}
 \newlength{\sectionrulewidth}
 \newlength{\sectionruleraise}
 \newsavebox{\sectiontitlebox}
@@ -248,7 +247,6 @@
 \newlength{\pubheadingheight}
 \newlength{\orcidraise}
 \setlength{\sectiontitlegap}{1.85mm}
-\setlength{\mainsectionrulethickness}{1.30pt}
 \newlength{\pubiconcenterx}
 \setlength{\pubiconcenterx}{\dimexpr\pubiconwidth/2\relax}
 
@@ -262,8 +260,8 @@
 \newcommand{\cvheadernamefontsize}{27.4}
 \newcommand{\cvheadernamebaselineskip}{29.2}
 \newcommand{\cvheadersubtitleyvalue}{16.41}
-\newcommand{\cvheadersubtitlefontsize}{12.02}
-\newcommand{\cvheadersubtitlebaselineskip}{13.0}
+\newcommand{\cvheadersubtitlefontsize}{13.0}
+\newcommand{\cvheadersubtitlebaselineskip}{14.0}
 \newcommand{\cvheadercontactbottomgapvalue}{4.55}
 \newcommand{\cvheadercontactrowgapvalue}{5.70}
 \newcommand{\cvheaderitemfontsize}{8.0}
@@ -306,6 +304,7 @@
   \fi
 }
 \newcommand{\cvframeconstraintmetrics}{%
+  \cvmetricdim{sidebar_rule_delta_pt}{\cvsidebarframerulewidth-\mainsectionrulethickness}%
   \cvmetricdim{sidebar_content_bottom_delta_pt}{\cvsidebarcontenttop+\cvsidebarcontentheight-\cvcontentbottom}%
   \cvmetricdim{main_content_bottom_delta_pt}{\cvmaincontenttop+\cvmaincontentheight-\cvcontentbottom}%
   \cvmetricdim{sidebar_top_inset_pt}{\cvsidebarcontenttop-\cvsidebarframetop}%
@@ -436,36 +435,48 @@
 }
 
 \newcommand{\skillgroup}[2]{%
-  {\centering{\sans\bfseries\fontsize{12.5}{13.2}\selectfont\color{cvteal}#1}\par}
+  {\bfseries\color{cvink}\fontsize{11.0}{12.3}\selectfont\raggedright #1\par}
   \cvskillgroupvspace
-  {\fontsize{\cvsidebodyfontsize}{\cvskillbodybaselineskip}\selectfont #2\par}
+  {\fontsize{\cvsidebodyfontsize}{\cvskillbodybaselineskip}\selectfont\raggedright #2\par}
 }
 
-\newcommand{\langbar}[3]{%
-  {\fontsize{\cvsidebodyfontsize}{11.0}\selectfont #1\par}
-  \vspace{\cvlangbarvspace}
-  \begin{tikzpicture}[x=1mm,y=1mm]
-    \fill[cvlight,rounded corners=0.65mm] (0,0) rectangle (45.5,1.65);
-    \fill[cvteal,rounded corners=0.65mm] (0,0) rectangle (#3,1.65);
-  \end{tikzpicture}%
-  \hfill{\fontsize{\cvsidebodyfontsize}{11.0}\selectfont #2}\par
+% A rule occupies its own narrow column so the stretchable spaces on both
+% sides of each rule are identical. Outer cells sit at the text margins.
+\newcommand{\skillsep}{&\color{cvteal}\vrule width\cvthinrulewidth\relax&}
+\newcommand{\skilltable}[2][lcr]{%
+  \begingroup
+  \setlength{\tabcolsep}{0pt}%
+  \sbox{\cvskilltablebox}{%
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}#2\end{tabular*}}%
+  \cvmetricdim{skill_table_width_delta_pt}{\wd\cvskilltablebox-\linewidth}%
+  \noindent\usebox{\cvskilltablebox}\par
+  \endgroup
 }
 
-\newcommand{\softskilltriangle}{%
-  \noindent
-  \begin{tikzpicture}[x=1mm,y=-1mm,baseline=(softbaseline)]
-    \path[use as bounding box] (0,0) rectangle (\cvsidecolumnwidthvalue,\cvsoftskilltriangleheightvalue);
-    \coordinate (softbaseline) at (0,\cvsoftskilltriangleheightvalue);
-    \coordinate (softtop) at ({0.5*\cvsidecolumnwidthvalue},\cvsoftskilltriangletopvalue);
-    \coordinate (softleft) at (16.25,\cvsoftskilltrianglebasevalue);
-    \coordinate (softright) at ({\cvsidecolumnwidthvalue-16.25},\cvsoftskilltrianglebasevalue);
-    \draw[cvteal,line width=\cvsoftskilltrianglerule,line join=round]
-      (softtop) -- (softright) -- (softleft) -- cycle;
-    \fill[cvteal] (softtop) circle (0.42) (softleft) circle (0.42) (softright) circle (0.42);
-    \node[anchor=center,fill=cvbg,inner xsep=0.80mm,inner ysep=0.28mm] at (softtop) {Pragmatic};
-    \node[anchor=west,fill=cvbg,inner xsep=0.80mm,inner ysep=0.28mm] at (0,\cvsoftskilltrianglebasevalue) {Team working};
-    \node[anchor=east,fill=cvbg,inner xsep=0.80mm,inner ysep=0.28mm] at (\cvsidecolumnwidthvalue,\cvsoftskilltrianglebasevalue) {Result Oriented};
-  \end{tikzpicture}\par
+% Ordinal CEFR scale. The displayed grade is the only input to the bar.
+\@namedef{cvlevelA1}{1}\@namedef{cvlevelA2}{2}
+\@namedef{cvlevelB1}{3}\@namedef{cvlevelB2}{4}
+\@namedef{cvlevelC1}{5}\@namedef{cvlevelC2}{6}
+\newcommand{\languagelevel}[2]{%
+  \begingroup
+  \fontsize{\cvsidebodyfontsize}{12.4}\selectfont
+  \ifcsname cvlevel#2\endcsname\else
+    \PackageError{cv}{Unknown CEFR level '#2'}{Use A1, A2, B1, B2, C1 or C2.}%
+  \fi
+  \edef\cvlangrank{\@nameuse{cvlevel#2}}%
+  \setlength{\cvlangtrack}{\dimexpr\linewidth-\cvlangnamewidth-\cvlanggradewidth\relax}%
+  \setlength{\cvlangfill}{\dimexpr\cvlangtrack*\cvlangrank/6\relax}%
+  \cvmetricdim{language_level_pt}{\cvlangrank pt}%
+  \cvmetricdim{language_track_width_pt}{\cvlangtrack}%
+  \cvmetricdim{language_fill_width_pt}{\cvlangfill}%
+  \noindent\makebox[\cvlangnamewidth][l]{#1}%
+  \raisebox{\dimexpr\fontcharht\font`H/2-\cvlangbarheight/2\relax}{%
+    \begin{tikzpicture}[rounded corners=0.45mm]
+      \fill[cvtrack] (0,0) rectangle (\cvlangtrack,\cvlangbarheight);
+      \fill[cvteal] (0,0) rectangle (\cvlangfill,\cvlangbarheight);
+    \end{tikzpicture}}%
+  \makebox[\cvlanggradewidth][r]{\textbf{#2}}\par
+  \endgroup
 }
 
 \newsavebox{\pubtextbox}
@@ -502,7 +513,7 @@
 }
 
 \newcommand{\pubheading}[1]{%
-  \sbox{\pubheadingtextbox}{\sans\bfseries\fontsize{15.3}{16.1}\selectfont #1}%
+  \sbox{\pubheadingtextbox}{\sans\bfseries\fontsize{\sideheadingfontsize}{\sideheadingbaselineskip}\selectfont #1}%
   \setlength{\pubheadingheight}{\dimexpr\ht\pubheadingtextbox+\dp\pubheadingtextbox\relax}%
   \setlength{\orcidraise}{\dimexpr-\dp\pubheadingtextbox+(\pubheadingheight-\orcidartsize)/2\relax}%
   \nointerlineskip
@@ -545,24 +556,30 @@
   }\par\cvmainsectiongap
 }
 
-\newcommand{\entry}[5]{%
+\newcommand{\cveducationtitle}{\fontsize{12.4}{13.4}\selectfont\bfseries}
+\newcommand{\cvjobtitle}{\sans\fontsize{13.1}{15.0}\selectfont\bfseries\color{cvink}}
+\newcommand{\entry}[6][\cveducationtitle]{%
   \nointerlineskip
   \noindent
-  {\fontsize{12.4}{13.4}\selectfont\bfseries\strut #1}%
-  \hfill{\fontsize{11.0}{12.0}\selectfont\strut #2}\par
+  {#1\strut #2}%
+  \hfill{\fontsize{11.0}{12.0}\selectfont\strut #3}\par
   \cvmaingap
-  {\fontsize{11.0}{12.0}\selectfont\strut #3\textcolor{cvtext}{\ - #4}}\par
+  {\fontsize{11.0}{12.0}\selectfont\strut #4\textcolor{cvtext}{\ - #5}}\par
   \cvmaingap
-  {\color{cvtext}\fontsize{10.03}{13.20}\selectfont\justifying\noindent\strut #5\par}
+  {\color{cvtext}\fontsize{10.03}{13.20}\selectfont\raggedright #6\par}
+}
+
+\newcommand{\jobentry}[5]{%
+  \entry[\cvjobtitle]{#1}{#2}{#3}{#4}{\cvitems #5\cvitemsend}%
 }
 
 \newcommand{\divider}{%
   \cvmetricdim{divider_gap_delta_pt}{\cvmaincomputeddividergap-\cvmaincomputeddividergap}%
-  \par\cvmaindividergap\nointerlineskip\noindent\textcolor{cvteal}{\rule{\linewidth}{0.42pt}}\par\cvmaindividergap
+  \par\cvmaindividergap\nointerlineskip\noindent\textcolor{cvteal}{\rule{\linewidth}{\cvthinrulewidth}}\par\cvmaindividergap
 }
 
 \newcommand{\cvitems}{%
-  \begin{itemize}[leftmargin=5.5mm,itemsep=0.7mm,topsep=0.85mm,parsep=0pt]
+  \begin{itemize}[leftmargin=4mm,labelsep=1.5mm,itemsep=0.5mm,topsep=0pt,partopsep=0pt,parsep=0pt,label=\textcolor{cvteal}{\textbullet}]
 }
 \newcommand{\cvitemsend}{\end{itemize}}
 
@@ -571,114 +588,113 @@
   \noindent{\fontsize{11.0}{12.0}\selectfont\strut #1}%
   \hfill{\fontsize{11.0}{12.0}\selectfont\strut #2}\par
   \cvmaingap
-  {\color{cvtext}\fontsize{10.03}{13.20}\selectfont\justifying\noindent\strut #3\par}
+  {\color{cvtext}\fontsize{10.03}{13.20}\selectfont\raggedright\noindent\strut #3\par}
 }
 
 \newcommand{\cvsidecontent}{%
+  \color{cvtext}
   \cvsidestartflowgap
-  \sideheading{ABOUT ME}
+  \sideheading{PROFILE}
   \vspace{\cvaboutheadingcontenttrim}
-  {\fontsize{\cvsidebodyfontsize}{\cvsidebodybaselineskip}\selectfont
-  Daring and versatile, I firmly believe\\
-  that attaining successful outcomes\\
-  relies on both the ability to ask\\
-  pertinent questions and the\\
-  commitment to finding the answers.\par}
+  {\fontsize{\cvsidebodyfontsize}{\cvsidebodybaselineskip}\selectfont\raggedright
+  I integrate avionics and develop flight control software for UAVs. My background spans automotive functional safety and robotics research with CNR-STIIMA.\par}
 
   \cvsideflowgap
-  \sideheading{SOFT-SKILLS}
-  \vspace{\cvsoftskillheadingcontenttrim}
-  {\fontsize{\cvsidebodyfontsize}{11.1}\selectfont\softskilltriangle}
+  \sideheading{SKILLS}
+  \skillgroup{Avionics \& robotics}{%
+    \skilltable{ArduPilot \skillsep QGroundControl\\
+                ROS       \skillsep Sensor fusion}}
+  \cvsideflowgap
+  \skillgroup{Programming \& tools}{%
+    \skilltable[lcccr]{Python  \skillsep C/C++ \skillsep scikit-learn\\
+                       Arduino \skillsep C\#   \skillsep Linux (Debian)}}
+  \cvsideflowgap
+  \skillgroup{Modeling \& simulation}{%
+    \skilltable{MATLAB   \skillsep Ansys Fluent\\
+                Simulink \skillsep Wolfram Mathematica}}
+  \cvsideflowgap
+  \skillgroup{CAD \& electronics}{%
+    \skilltable{AutoCAD    \skillsep Autodesk Inventor\\
+                SolidWorks \skillsep EAGLE\\
+                MeshLab    \skillsep Cura}}
 
   \cvsideflowgap
-  \sideheading{DIGITAL SKILLS}
-  \skillgroup{Physic Simulation}{%
-    \begin{tabular}{@{}l@{\cvskillseparator{\cvskillphysicssep}}l@{}}
-      MATLAB & Ansys FLUENT\\[\cvskillrowgap]
-      Simulink & Wolfram Mathematica
-    \end{tabular}}
-  \cvsideflowgap
-  \skillgroup{\textmu C programming}{%
-    \begin{tabular}{@{}l@{\cvskillseparator{\cvskillcprogsep}}l@{\cvskillseparator{\cvskillcprogsep}}l@{\cvskillseparator{\cvskillcprogsep}}l@{}}
-      Debian & Python & C & Arduino\\[\cvskillrowgap]
-      Linux & ROS & C++ & C\#
-    \end{tabular}}
-  \cvsideflowgap
-  \skillgroup{3-D Modeling}{%
-    \begin{tabular}{@{}l@{\cvskillseparator{\cvskillmodelingsep}}l@{}}
-      AutoCAD 2D & Autodesk Invetor\\[\cvskillrowgap]
-      SolidWorks & Cura (Ultimaker)\\[\cvskillrowgap]
-      MeshLab & Eagle - PCB design
-    \end{tabular}}
+  \sideheading{TRAINING}
+  \skillgroup{MicroPilot}{Autopilot Training Program\\
+    Certificate of Completion\\
+    02/2026}
 
   \cvsideflowgap
   \sideheading{LANGUAGES}
-  \langbar{Italiano}{C 2}{45.5}
-  \vspace{\cvlangentryvspace}
-  \langbar{English}{C 1}{38.0}
-  \vspace{\cvlangentryvspace}
-  \langbar{Deutsch}{A 2}{15.0}
+  \languagelevel{Italian}{C2}
+  \languagelevel{English}{C1}
+  \languagelevel{German}{A2}
 
   \cvsidebeforepublicationsgap
   \vspace{\cvpublicationheadingtoptrim}
   \pubheading{PUBLICATIONS}
   \vspace{\cvpublicationheadingcontenttrim}
-  \publication{https://ieeexplore.ieee.org/document/9988271}{\pubicon}{Kalman Supervised Network for\pubbreak improved Model Predictions.}
-  \publication{https://www.sciencedirect.com/science/article/abs/pii/S0022489820301117}{\pubicon}{Recurrent and convolutional\pubbreak NN for deep terrain\pubbreak classification by autonomous\pubbreak robots.}
-  \publication{https://www.sciencedirect.com/science/article/abs/pii/S016816992200727X?via\%3Dihub}{\pubicon}{An RGB-D multi-view\pubbreak perspective for autonomous\pubbreak agricultural robots.}
-  \publication{https://onlinelibrary.wiley.com/doi/abs/10.1002/rob.22054}{\pubicon}{On the role of feature and\pubbreak signal selection for terrain\pubbreak learning in planetary\pubbreak exploration.}
-  \publication{https://pmc.ncbi.nlm.nih.gov/articles/PMC7882263/}{\pubicon}{Usability Study of WISE for\pubbreak Movement Assessment and\pubbreak Exercise.}
-  \publication{https://ieeexplore.ieee.org/abstract/document/8935386}{\pubicon}{Wearable Inertial Sensors for\pubbreak Range of Motion Assessment\pubbreak (WISE).}
+  \publication{https://ieeexplore.ieee.org/document/9988271}{\pubicon}{Kalman Supervised Network for\pubbreak Improved Model Predictions.}
+  \publication{https://www.sciencedirect.com/science/article/abs/pii/S0022489820301117}{\pubicon}{Recurrent and convolutional\pubbreak neural networks for deep terrain\pubbreak classification by autonomous\pubbreak robots.}
+  \publication{https://www.sciencedirect.com/science/article/abs/pii/S016816992200727X}{\pubicon}{An RGB-D multi-view\pubbreak perspective for autonomous\pubbreak agricultural robots.}
+  \publication{https://onlinelibrary.wiley.com/doi/abs/10.1002/rob.22054}{\pubicon}{On the role of feature and\pubbreak signal selection for terrain\pubbreak learning in planetary\pubbreak exploration robots.}
+  \publication{https://pmc.ncbi.nlm.nih.gov/articles/PMC7882263/}{\pubicon}{Usability study of wearable inertial sensors for exergames (WISE) for movement assessment and exercise.}
+  \publication{https://ieeexplore.ieee.org/abstract/document/8935386}{\pubicon}{Wearable Inertial Sensors for\pubbreak Range of Motion Assessment.}
 }
 
 \newcommand{\cvmaincontent}{%
   \mainsection{WORK EXPERIENCE}
-  \entry{Electro-Avionics Engineer}{02/2026 - current}
+  \jobentry{Electro-Avionics Engineer}{02/2026 - current}
     {\cvlink{https://uas.srl/about-us/}{Unmanned Aero Systems s.r.l.}}
     {Brindisi (IT)}
-    {Sized, selected, and integrated UAV avionics and control electronics, including datalinks, servo actuators, IMUs, sensors, and onboard control units. Configured and tuned ArduPilot autopilots, developed mission-specific flight-control logic, and customized QGroundControl-based ground stations for telemetry, mission management, and UAV control.}
+    {\item Size, select and integrate UAV avionics, including data links, servo actuators, inertial measurement units (IMUs) and onboard controllers.
+     \item Configure and tune ArduPilot autopilots and develop mission-specific flight control logic.
+     \item Customize QGroundControl ground stations for telemetry, mission management and UAV control.}
   \divider
-  \entry{Experienced Consultant}{10/2024 - 02/2026}
+  \jobentry{Experienced Consultant -- Functional Safety}{10/2024 - 02/2026}
     {\cvlink{https://www.amaris.com/}{Amaris Consulting}}
     {Turin (IT)}
-    {Vehicle Functional Safety (FuSa) consultant for ISO 26262:2018. Supported Safety Concept and Development Interface Agreement (DIA) definition, led HARA/FMEA reviews, and validated safety requirements across the automotive safety lifecycle.}
+    {\item Led HARA and FMEA reviews and validated vehicle safety requirements against ISO 26262:2018.
+     \item Helped define safety concepts and Development Interface Agreements (DIAs).}
   \divider
-  \entry{Software System Engineer}{01/2023 - 10/2024}
+  \jobentry{Software System Engineer}{01/2023 - 10/2024}
     {\cvlink{https://www.bosch.it/}{Bosch CVIT}}
     {Bari (IT)}
-    {Served as a Functional Safety Software Engineer on Engine and Battery Control Unit V-model development, ensuring ISO 26262 compliance across diesel, electric, light- and heavy-duty platforms. Engineered AI/ML convenience features such as passive keyless entry and gesture-based trunk release using signal processing and device-tracking models.}
+    {\item Applied ISO 26262 to engine and battery control unit software for diesel and electric vehicles, following the V-model across light- and heavy-duty platforms.
+     \item Developed machine learning features for passive keyless entry and gesture-based trunk release using signal processing and device tracking.}
   \divider
-  \entry{Software Automation Engineer}{11/2022 - 01/2023}
+  \jobentry{Software Automation Engineer}{11/2022 - 01/2023}
     {\cvlink{https://www.linksmt.it/}{Links Management \& Technology}}
     {Bari (IT)}
-    {Built AI/ML software solutions to optimize automation workflows.}
+    {\item Developed a Gaussian mixture model to detect faults in large-scale lighting systems.
+     \item Analyzed system-wide trends in Python and tracked code changes on GitHub.}
 
   \cvmainsectionflowgap
   \mainsection{EDUCATION}
   \entry{Ph.D. in Mechanical Engineering and Management}{11/2019 - 04/2023}
     {\cvlink{https://www.poliba.it/}{Polytechnic of Bari}}
     {Bari (IT)}
-    {Collaborated with \cvlink{https://www.stiima.cnr.it/}{CNR-STIIMA} on EU-funded projects \cvlink{https://www.ade-project.eu/}{ADE}, \cvlink{https://www.atlas-h2020.eu/}{ATLAS}, and \cvlink{https://antonio-project.eu/}{ANTONIO}, leading HW/SW development and AI/ML algorithm design for robotic systems.
+    {Led hardware and software development for three EU robotics projects with \cvlink{https://www.stiima.cnr.it/}{CNR-STIIMA}.
     \cvitems
-      \item ADE: Built deep-learning terrain-classification pipelines for exploration rovers.
-      \item ATLAS: Engineered a ROS-based, multi-sensor platform for 3D field reconstruction.
-      \item ANTONIO: Developed signal- and image-processing workflows for crop-monitoring AGRs.
+      \item \cvlink{https://www.ade-project.eu/}{ADE} -- Trained neural networks to classify terrain from rover sensor data.
+      \item \cvlink{https://www.atlas-h2020.eu/}{ATLAS} -- Combined RGB-D, IMU and RTK GPS data in ROS to map agricultural fields in 3D.
+      \item \cvlink{https://antonio-project.eu/}{ANTONIO} -- Processed signals and images for robotic crop monitoring.
     \cvitemsend}
   \divider
   \entry{Master of Science in Mechanical Engineering}{10/2017 - 10/2019}
-    {\cvlink{https://www.nyu.edu/}{NYU}}
-    {New York (USA)\hfill 110L/110 - GPA 3.952/4}
-    {Completed a double-degree M.Sc. in Mechatronics and Robotics with the Polytechnic of Bari. Authored a Medical Engineering thesis on wearable IMU systems for quantitative upper-limb range-of-motion assessment.}
+    {\cvlink{https://www.nyu.edu/}{NYU Tandon}\textcolor{cvtext}{\ - New York (US), GPA 3.952/4}\hfill \cvlink{https://www.poliba.it/}{Polytechnic of Bari}}
+    {Bari (IT), 110/110 with honors}
+    {Double degree with a Mechatronics and Robotics track in Bari. Designed a wearable inertial sensor system and developed calibration algorithms to measure upper-limb range of motion.}
   \divider
-  \entry{Bachelor Degree in Mechanical Engineering}{07/2014 - 07/2017}
+  \entry{Bachelor's Degree in Mechanical Engineering}{07/2014 - 07/2017}
     {\cvlink{https://www.poliba.it/}{Polytechnic of Bari}}
     {Bari (IT)\hfill 109/110}
-    {Performed physics-based modeling and numerical computation to investigate the nonlinear dynamics of oscillators with a bistable potential.}
+    {Modeled and simulated the nonlinear dynamics of oscillators with a bistable potential.}
 
   \cvmainsectionflowgap
   \mainsection{AWARDS}
   \awardentry{\cvlink{https://www.ingeniarius.pt/}{Ingeniarius Ltd}\textcolor{cvtext}{\ - Porto (PT)}}{RobotCraft First Place Award - 08/2022}
-    {Designed and assembled an autonomous mobile robot to explore a maze, generate LiDAR-based SLAM maps in ROS, and re-navigate through optimized paths. Developed real-time C++/Python mapping and planning algorithms and integrated Arduino-driven motor control.}
+    {Built an autonomous maze-solving robot with my team using ROS, LiDAR SLAM and Arduino motor control. Implemented real-time mapping and path planning in C++ and Python.}
 }
 
 \makeatother
@@ -689,20 +705,18 @@
 \begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
 \begin{scope}[shift={(current page.north west)}]
   \cvframeconstraintmetrics
-  \fill[cvteal] (0,0) rectangle (210,36.1);
-  \fill[cvbg] (0,36.1) rectangle (210,297);
-
+  \fill[cvteal] (0,0) rectangle (\cvpagewidthvalue,\cvheaderheightvalue);
   \draw[cvteal,line width=\cvsidebarframerulewidth,rounded corners=\cvsidebarframeradius]
     (\cvsidebarframeleftvalue,\cvsidebarframetopvalue) rectangle (\cvsidebarframerightvalue,\cvsidebarframebottomvalue);
-  \fill[cvbg]
+  \fill[white]
     (\cvsidebarframecutleftvalue,\cvsidebarframetopvalue-\cvsidebarframecutrisevalue)
     -- (\cvsidebarframecutrightvalue,\cvsidebarframetopvalue+\cvsidebarframecutdropvalue)
     -- (\cvsidebarframecutleftvalue,\cvsidebarframetopvalue+\cvsidebarframecutdropvalue)
     -- cycle;
 
   \begin{scope}
-    \clip[rounded corners=4.5mm] (\cvphotomarginvalue,\cvphotomarginvalue) rectangle (60.33,33.01);
-    \node[anchor=north west,inner sep=0pt] at (-3.10,0.80) {\includegraphics[width=67.53mm]{CV_picture_canva.png}};
+    \clip[rounded corners=4.5mm] (\cvphotomarginvalue,\cvphotomarginvalue) rectangle (\cvcolumnrulexvalue,33.01);
+    \node[anchor=north west,inner sep=0pt] at (-5.85,0.80) {\includegraphics[width=67.53mm]{CV_picture_canva.png}};
   \end{scope}
 
   \node[anchor=north west,inner sep=0pt] at (\cvsidecolumnxvalue,\cvsidebarcontenttopvalue) {%
@@ -721,10 +735,10 @@
     \put(\LenToUnit{\cvheadertextcenterxvalue mm},\LenToUnit{-\cvheadernameyvalue mm})
       {\makebox(0,0)[t]{\textcolor{white}{\cvheadernamefont Fabio Vulpi}}}%
     \put(\LenToUnit{\cvheadertextcenterxvalue mm},\LenToUnit{-\cvheadersubtitleyvalue mm})
-      {\makebox(0,0)[t]{\textcolor{white}{\cvheadersubtitlefont Ph.D. in Mechanical Engineering and Management}}}%
+      {\makebox(0,0)[t]{\textcolor{white}{\cvheadersubtitlefont Avionics Systems Engineer \enspace\textbar\enspace UAV Flight Control}}}%
 
     \put(\LenToUnit{\cvheadercontactleftxvalue mm},\LenToUnit{-\cvheadercontactrowoneyvalue mm})
-      {\makebox(0,0)[l]{\headeritem{phone}{\textcolor{white}{+39 3803485030}}}}%
+      {\makebox(0,0)[l]{\headeritem{phone}{\href{tel:+393803485030}{\textcolor{white}{+39 380 348 5030}}}}}%
     \put(\LenToUnit{\cvheadercontactcenterxvalue mm},\LenToUnit{-\cvheadercontactrowoneyvalue mm})
       {\makebox(0,0){\headeritem{map-marker-alt}{\textcolor{white}{70124, Bari (BA), Italy}}}}%
     \put(\LenToUnit{\cvheadercontactrightxvalue mm},\LenToUnit{-\cvheadercontactrowoneyvalue mm})
@@ -734,7 +748,7 @@
     \put(\LenToUnit{\cvheadercontactcenterxvalue mm},\LenToUnit{-\cvheadercontactrowtwoyvalue mm})
       {\makebox(0,0){\headeritem{github}{\href{https://github.com/vulpi-f}{\textcolor{white}{\underline{github.com/vulpi-f}}}}}}%
     \put(\LenToUnit{\cvheadercontactrightxvalue mm},\LenToUnit{-\cvheadercontactrowtwoyvalue mm})
-      {\makebox(0,0)[r]{\headeritem{envelope}{\textcolor{white}{vulpi.fabio@gmail.com}}}}%
+      {\makebox(0,0)[r]{\headeritem{envelope}{\href{mailto:vulpi.fabio@gmail.com}{\textcolor{white}{vulpi.fabio@gmail.com}}}}}%
   }%
 }
 \end{document}

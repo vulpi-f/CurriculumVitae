@@ -22,6 +22,10 @@ LIMITS = {
     "page_margin_symmetry_delta_pt": 0.05,
     "column_gutter_left_delta_pt": 0.05,
     "column_gutter_right_delta_pt": 0.05,
+    "sidebar_rule_delta_pt": 0.01,
+    "skill_table_width_delta_pt": 0.05,
+    "language_track_delta_pt": 0.05,
+    "language_fill_delta_pt": 0.05,
     "sideheading_arrow_height_delta_pt": 0.05,
     "publication_height_delta_pt": 0.25,
     "publication_icon_center_delta_pt": 0.10,
@@ -113,6 +117,41 @@ def main() -> int:
         abs(require(metrics, "column_gutter_right_delta_pt")[0]),
         LIMITS["column_gutter_right_delta_pt"],
     ))
+    checks.append((
+        "sidebar frame: stroke matches the main section rules",
+        max(map(abs, require(metrics, "sidebar_rule_delta_pt"))),
+        LIMITS["sidebar_rule_delta_pt"],
+    ))
+    for idx, delta in enumerate(require(metrics, "skill_table_width_delta_pt"), start=1):
+        checks.append((
+            f"skill table {idx}: width matches the sidebar",
+            abs(delta),
+            LIMITS["skill_table_width_delta_pt"],
+        ))
+
+    tracks = require(metrics, "language_track_width_pt")
+    fills = require(metrics, "language_fill_width_pt")
+    levels = require(metrics, "language_level_pt")
+    if not len(tracks) == len(fills) == len(levels):
+        raise SystemExit(
+            f"language metrics mismatch: {len(tracks)} tracks, {len(fills)} fills, "
+            f"{len(levels)} levels"
+        )
+    if min(tracks) <= 0:
+        raise SystemExit("language track widths must be positive")
+    checks.append((
+        "languages: all tracks have the same width",
+        max(tracks) - min(tracks),
+        LIMITS["language_track_delta_pt"],
+    ))
+    for idx, (track, fill, level) in enumerate(zip(tracks, fills, levels), start=1):
+        if not level.is_integer() or not 1 <= level <= 6:
+            raise SystemExit(f"language {idx}: expected a CEFR index from 1 to 6, got {level:g}")
+        checks.append((
+            f"language {idx}: fill matches CEFR index {level:g}/6",
+            abs(fill - track * level / 6),
+            LIMITS["language_fill_delta_pt"],
+        ))
 
     sidebar_top_inset = require(metrics, "sidebar_top_inset_pt")[0]
     sidebar_gap_count = require(metrics, "sidebar_auto_gap_count_pt")[0]
@@ -133,7 +172,7 @@ def main() -> int:
     ))
     print(
         "INFO: sidebar top gap from frame line: "
-        f"{sidebar_top_inset:.3f}pt; adjust \\cvsideframetopinsetvalue to move ABOUT ME"
+        f"{sidebar_top_inset:.3f}pt; adjust \\cvsideframetopinsetvalue to move PROFILE"
     )
     print(
         "INFO: sidebar column ordinary gap: "
