@@ -83,7 +83,6 @@ La sidebar è definita in `\cvsidecontent` e contiene:
 
 - profilo sintetico;
 - competenze tecniche;
-- corsi e attestati;
 - lingue;
 - pubblicazioni.
 
@@ -91,14 +90,15 @@ Il corpo principale è definito in `\cvmaincontent` e contiene:
 
 - esperienze lavorative;
 - formazione;
-- premi.
+- attestati e premi nella sezione finale **CERTIFICATES**, con l'attestato
+  MicroPilot sopra il premio RobotCraft.
 
 Componenti semantici principali:
 
 ```tex
 \jobentry{Ruolo}{Periodo}{Azienda con eventuale \cvlink}{Luogo}{\item ... \item ...}
 \entry{Titolo di studio}{Periodo}{Ateneo}{Luogo}{Descrizione}
-\awardentry{Organizzazione e luogo}{Premio e data}{Descrizione}
+\certificateentry{Ente e luogo se disponibile}{Attestato o premio e data}{Descrizione}
 \publication{URL}{\pubicon}{Titolo}
 \skillgroup{Titolo}{Contenuto}
 \languagelevel{Lingua}{Livello QCER}
@@ -264,7 +264,7 @@ coordinate assolute locali finché esiste un controllo dedicato.
 - `\cvjobtitle` e `\cveducationtitle` regolano separatamente i caratteri dei
   ruoli e dei titoli di studio.
 - `\cvskillgroupvspace` regola lo spazio sotto le intestazioni dei gruppi di
-  competenze e dei corsi.
+  competenze.
 - `\cvthinrulewidth` regola lo spessore dei divisori fra le voci e nelle tabelle.
 - `\cvlangnamewidth`, `\cvlanggradewidth` e `\cvlangbarheight` regolano le
   due colonne di testo e l'altezza della barra delle lingue.

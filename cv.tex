@@ -583,12 +583,14 @@
 }
 \newcommand{\cvitemsend}{\end{itemize}}
 
-\newcommand{\awardentry}[3]{%
+\newcommand{\certificateentry}[3]{%
   \nointerlineskip
   \noindent{\fontsize{11.0}{12.0}\selectfont\strut #1}%
   \hfill{\fontsize{11.0}{12.0}\selectfont\strut #2}\par
-  \cvmaingap
-  {\color{cvtext}\fontsize{10.03}{13.20}\selectfont\raggedright\noindent\strut #3\par}
+  \if\relax\detokenize{#3}\relax\else
+    \cvmaingap
+    {\color{cvtext}\fontsize{10.03}{13.20}\selectfont\raggedright\noindent\strut #3\par}
+  \fi
 }
 
 \newcommand{\cvsidecontent}{%
@@ -617,12 +619,6 @@
     \skilltable{AutoCAD    \skillsep Autodesk Inventor\\
                 SolidWorks \skillsep EAGLE\\
                 MeshLab    \skillsep Cura}}
-
-  \cvsideflowgap
-  \sideheading{TRAINING}
-  \skillgroup{MicroPilot}{Autopilot Training Program\\
-    Certificate of Completion\\
-    02/2026}
 
   \cvsideflowgap
   \sideheading{LANGUAGES}
@@ -692,8 +688,12 @@
     {Modeled and simulated the nonlinear dynamics of oscillators with a bistable potential.}
 
   \cvmainsectionflowgap
-  \mainsection{AWARDS}
-  \awardentry{\cvlink{https://www.ingeniarius.pt/}{Ingeniarius Ltd}\textcolor{cvtext}{\ - Porto (PT)}}{RobotCraft First Place Award - 08/2022}
+  \mainsection{CERTIFICATES}
+  \certificateentry{MicroPilot\textcolor{cvtext}{\ - Autopilot Training Program}}
+    {Certificate of Completion - 02/2026}{}
+  \divider
+  \certificateentry{\cvlink{https://www.ingeniarius.pt/}{Ingeniarius Ltd}\textcolor{cvtext}{\ - Porto (PT)}}
+    {RobotCraft First Place Award - 08/2022}
     {Built an autonomous maze-solving robot with my team using ROS, LiDAR SLAM and Arduino motor control. Implemented real-time mapping and path planning in C++ and Python.}
 }
 
