@@ -542,6 +542,10 @@
 }
 
 \newcommand{\pubbreak}{\penalty0\ }
+% Citation count (OpenAlex), flushed right on the title's last line.
+\newcommand{\pubstats}[1]{%
+  \unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfill
+  \mbox{\textcolor{cvteal}{\textbf{#1}~cit.}}{\parfillskip=0pt\par}}
 
 \newcommand{\mainsection}[1]{%
   \sbox{\sectiontitlebox}{\color{cvteal}\wide{\fontsize{17.2}{18}\selectfont #1}}%
@@ -635,12 +639,11 @@
   \vspace{\cvpublicationheadingtoptrim}
   \pubheading{PUBLICATIONS}
   \vspace{\cvpublicationheadingcontenttrim}
-  \publication{https://ieeexplore.ieee.org/document/9988271}{\pubicon}{Kalman Supervised Network for\pubbreak Improved Model Predictions.}
-  \publication{https://www.sciencedirect.com/science/article/abs/pii/S0022489820301117}{\pubicon}{Recurrent and convolutional\pubbreak neural networks for deep terrain\pubbreak classification by autonomous\pubbreak robots.}
-  \publication{https://www.sciencedirect.com/science/article/abs/pii/S016816992200727X}{\pubicon}{An RGB-D multi-view\pubbreak perspective for autonomous\pubbreak agricultural robots.}
-  \publication{https://onlinelibrary.wiley.com/doi/abs/10.1002/rob.22054}{\pubicon}{On the role of feature and\pubbreak signal selection for terrain\pubbreak learning in planetary\pubbreak exploration robots.}
-  \publication{https://pmc.ncbi.nlm.nih.gov/articles/PMC7882263/}{\pubicon}{Usability study of wearable inertial sensors for exergames (WISE) for movement assessment and exercise.}
-  \publication{https://ieeexplore.ieee.org/abstract/document/8935386}{\pubicon}{Wearable Inertial Sensors for\pubbreak Range of Motion Assessment.}
+  \publication{https://ieeexplore.ieee.org/document/9988271}{\pubicon}{Kalman Supervised Network for\pubbreak Improved Model Predictions.\pubstats{2}}
+  \publication{https://www.sciencedirect.com/science/article/abs/pii/S016816992200727X}{\pubicon}{An RGB-D multi-view\pubbreak perspective for autonomous\pubbreak agricultural robots.\pubstats{51}}
+  \publication{https://onlinelibrary.wiley.com/doi/abs/10.1002/rob.22054}{\pubicon}{On the role of feature and\pubbreak signal selection for terrain\pubbreak learning in planetary\pubbreak exploration robots.\pubstats{41}}
+  \publication{https://www.sciencedirect.com/science/article/abs/pii/S0022489820301117}{\pubicon}{Recurrent and convolutional\pubbreak neural networks for deep\pubbreak terrain classification by\pubbreak autonomous robots.\pubstats{74}}
+  \publication{https://ieeexplore.ieee.org/abstract/document/8935386}{\pubicon}{Wearable Inertial Sensors for\pubbreak Range of Motion Assessment.\pubstats{53}}
 }
 
 \newcommand{\cvmaincontent}{%
