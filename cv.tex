@@ -599,17 +599,23 @@
   \sideheading{PROFILE}
   \vspace{\cvaboutheadingcontenttrim}
   {\fontsize{\cvsidebodyfontsize}{\cvsidebodybaselineskip}\selectfont\raggedright
-  I integrate avionics and develop flight control software for UAVs. My background spans automotive functional safety and robotics research with CNR-STIIMA.\par}
+  I integrate avionics and develop flight control software for UAV/UAS platforms. Background in ISO 26262 functional safety for automotive ECUs and robotics research (ROS, machine learning) with CNR-STIIMA.\par}
 
   \cvsideflowgap
   \sideheading{SKILLS}
   \skillgroup{Avionics \& robotics}{%
-    \skilltable{ArduPilot \skillsep QGroundControl\\
+    \skilltable{ArduPilot \skillsep PX4\\
+                MAVLink   \skillsep QGroundControl\\
                 ROS       \skillsep Sensor fusion}}
   \cvsideflowgap
   \skillgroup{Programming \& tools}{%
-    \skilltable[lcccr]{Python  \skillsep C/C++ \skillsep scikit-learn\\
-                       Arduino \skillsep C\#   \skillsep Linux (Debian)}}
+    \skilltable[lcccr]{Python  \skillsep C/C++      \skillsep C\#\\
+                       PyTorch \skillsep TensorFlow \skillsep scikit-learn\\
+                       Git     \skillsep Arduino    \skillsep Linux}}
+  \cvsideflowgap
+  \skillgroup{Safety \& systems}{%
+    \skilltable[lcccr]{ISO 26262 \skillsep HARA    \skillsep FMEA\\
+                       AUTOSAR   \skillsep V-model \skillsep DOORS}}
   \cvsideflowgap
   \skillgroup{Modeling \& simulation}{%
     \skilltable{MATLAB   \skillsep Ansys Fluent\\
@@ -617,8 +623,7 @@
   \cvsideflowgap
   \skillgroup{CAD \& electronics}{%
     \skilltable{AutoCAD    \skillsep Autodesk Inventor\\
-                SolidWorks \skillsep EAGLE\\
-                MeshLab    \skillsep Cura}}
+                SolidWorks \skillsep EAGLE}}
 
   \cvsideflowgap
   \sideheading{LANGUAGES}
@@ -644,26 +649,27 @@
     {\cvlink{https://uas.srl/about-us/}{Unmanned Aero Systems s.r.l.}}
     {Brindisi (IT)}
     {\item Size, select and integrate UAV avionics, including data links, servo actuators, inertial measurement units (IMUs) and onboard controllers.
-     \item Configure and tune ArduPilot autopilots and develop mission-specific flight control logic.
-     \item Customize QGroundControl ground stations for telemetry, mission management and UAV control.}
+     \item Configure and tune UAV autopilots (PID loops) and develop custom flight control logic.
+     \item Customize ground control station (GCS) software for telemetry and mission management.
+     \item Validate flight software through SITL/HITL simulation and flight testing.}
   \divider
   \jobentry{Experienced Consultant -- Functional Safety}{10/2024 - 02/2026}
     {\cvlink{https://www.amaris.com/}{Amaris Consulting}}
     {Turin (IT)}
-    {\item Led HARA and FMEA reviews and validated vehicle safety requirements against ISO 26262:2018.
-     \item Helped define safety concepts and Development Interface Agreements (DIAs).}
+    {\item Led HARA and FMEA reviews, derived ASIL ratings and safety goals, and validated vehicle safety requirements against ISO 26262:2018.
+     \item Helped define functional safety concepts and Development Interface Agreements (DIAs) with suppliers.}
   \divider
   \jobentry{Software System Engineer}{01/2023 - 10/2024}
     {\cvlink{https://www.bosch.it/}{Bosch CVIT}}
     {Bari (IT)}
-    {\item Applied ISO 26262 to engine and battery control unit software for diesel and electric vehicles, following the V-model across light- and heavy-duty platforms.
+    {\item Applied ISO 26262 and the V-model to AUTOSAR embedded software for engine control units (ECU) and battery management systems (BMS) for light- and heavy-duty diesel and electric vehicles.
      \item Developed machine learning features for passive keyless entry and gesture-based trunk release using signal processing and device tracking.}
   \divider
   \jobentry{Software Automation Engineer}{11/2022 - 01/2023}
     {\cvlink{https://www.linksmt.it/}{Links Management \& Technology}}
     {Bari (IT)}
-    {\item Developed a Gaussian mixture model to detect faults in large-scale lighting systems.
-     \item Analyzed system-wide trends in Python and tracked code changes on GitHub.}
+    {\item Developed a Gaussian mixture model for anomaly detection in large-scale lighting systems.
+     \item Analyzed system-wide trends in Python and managed code with Git/GitHub.}
 
   \cvmainsectionflowgap
   \mainsection{EDUCATION}
@@ -672,8 +678,8 @@
     {Bari (IT)}
     {Led hardware and software development for three EU robotics projects with \cvlink{https://www.stiima.cnr.it/}{CNR-STIIMA}.
     \cvitems
-      \item \cvlink{https://www.ade-project.eu/}{ADE} -- Trained neural networks to classify terrain from rover sensor data.
-      \item \cvlink{https://www.atlas-h2020.eu/}{ATLAS} -- Combined RGB-D, IMU and RTK GPS data in ROS to map agricultural fields in 3D.
+      \item \cvlink{https://www.ade-project.eu/}{ADE} -- Trained deep learning models (CNN, RNN) to classify terrain from rover sensor data.
+      \item \cvlink{https://www.atlas-h2020.eu/}{ATLAS} -- Fused RGB-D, IMU and RTK GPS data in ROS to map agricultural fields in 3D.
       \item \cvlink{https://antonio-project.eu/}{ANTONIO} -- Processed signals and images for robotic crop monitoring.
     \cvitemsend}
   \divider
@@ -689,8 +695,9 @@
 
   \cvmainsectionflowgap
   \mainsection{CERTIFICATES}
-  \certificateentry{MicroPilot\textcolor{cvtext}{\ - Autopilot Training Program}}
-    {Certificate of Completion - 02/2026}{}
+  \certificateentry{\cvlink{https://www.micropilot.com/}{MicroPilot}\textcolor{cvtext}{\ - Autopilot Training Program}}
+    {Certificate of Completion - 02/2026}
+    {Five-day course: autopilot installation and checkout, HORIZONmp GCS configuration, feedback gain tuning and flight testing with a small UAV.}
   \divider
   \certificateentry{\cvlink{https://www.ingeniarius.pt/}{Ingeniarius Ltd}\textcolor{cvtext}{\ - Porto (PT)}}
     {RobotCraft First Place Award - 08/2022}
@@ -735,7 +742,7 @@
     \put(\LenToUnit{\cvheadertextcenterxvalue mm},\LenToUnit{-\cvheadernameyvalue mm})
       {\makebox(0,0)[t]{\textcolor{white}{\cvheadernamefont Fabio Vulpi}}}%
     \put(\LenToUnit{\cvheadertextcenterxvalue mm},\LenToUnit{-\cvheadersubtitleyvalue mm})
-      {\makebox(0,0)[t]{\textcolor{white}{\cvheadersubtitlefont Avionics Systems Engineer \enspace\textbar\enspace UAV Flight Control}}}%
+      {\makebox(0,0)[t]{\textcolor{white}{\cvheadersubtitlefont Avionics Systems Engineer \enspace\textbar\enspace UAV Integration \& Flight Control}}}%
 
     \put(\LenToUnit{\cvheadercontactleftxvalue mm},\LenToUnit{-\cvheadercontactrowoneyvalue mm})
       {\makebox(0,0)[l]{\headeritem{phone}{\href{tel:+393803485030}{\textcolor{white}{+39 380 348 5030}}}}}%
