@@ -44,29 +44,48 @@ di ultima istanza.
 ## Build e validazione
 
 ```sh
-latexmk -pdf -interaction=nonstopmode cv.tex
-python3 scripts/check_visual_metrics.py cv.log
+latexmk -pdf -interaction=nonstopmode cv_eng.tex
+python3 scripts/check_visual_metrics.py cv_eng.log
 ```
 
-Il file generato è `cv.pdf`. Dopo ogni modifica:
+Il file generato è `cv_eng.pdf`. Dopo ogni modifica:
 
 1. verificare che la compilazione termini senza errori;
 2. verificare che il PDF contenga una sola pagina;
 3. eseguire lo script delle metriche e richiedere esito positivo;
-4. controllare `cv.log` per nuovi `Overfull` o `Underfull`;
+4. controllare `cv_eng.log` per nuovi `Overfull` o `Underfull`;
 5. ispezionare il PDF a pagina intera e con zoom sui due margini inferiori,
    sulle intestazioni, sui link, sulle tabelle e sulle barre delle lingue.
 
 Controllo rapido del numero di pagine nel log:
 
 ```sh
-rg "Output written on cv.pdf \\(1 page" cv.log
+rg "Output written on cv_eng.pdf \\(1 page" cv_eng.log
 ```
+
+### Versione italiana
+
+`cv_it.tex` è la versione italiana del CV. Usa lo stesso layout di `cv_eng.tex`
+(preambolo e componenti copiati) e si compila allo stesso modo, senza toccare
+la build inglese:
+
+```sh
+latexmk -pdf -interaction=nonstopmode cv_it.tex
+python3 scripts/check_visual_metrics.py cv_it.log
+```
+
+Quando si modifica il layout o un componente in `cv_eng.tex`, riportare la stessa
+modifica in `cv_it.tex`. I contenuti italiani sono più lunghi: sintetizzarli
+fino a tenere la stessa densità e lo stesso ritmo verticale della versione
+inglese.
 
 ## Struttura della repository
 
-- `cv.tex`: contenuti, componenti e parametri del layout.
-- `cv.pdf`: output principale generato.
+- `cv_eng.tex`: contenuti, componenti e parametri del layout.
+- `cv_eng.pdf`: output principale generato.
+- `cv_it.tex` / `cv_it.pdf`: versione italiana e relativo output.
+- `PDFs/`: copie archiviate dei PDF, nominate `CV_Vulpi_MMYY_eng.pdf` e
+  `CV_Vulpi_MMYY_ita.pdf`.
 - `scripts/check_visual_metrics.py`: validazione automatica degli invarianti
   geometrici.
 - `FIGURES/CV_picture_canva.png`: immagine usata nell'header.
@@ -75,7 +94,7 @@ rg "Output written on cv.pdf \\(1 page" cv.log
 - `FIGURES/CV_orcid_icon.png`: icona ORCID cliccabile.
 
 I PDF generati non devono essere modificati manualmente: ogni cambiamento deve
-essere riproducibile a partire da `cv.tex`.
+essere riproducibile a partire da `cv_eng.tex`.
 
 ## Organizzazione dei contenuti
 
@@ -181,7 +200,7 @@ gli estremi delle tracce e l'allineamento dei livelli.
 
 ## Vincoli verificati automaticamente
 
-Durante la compilazione, `cv.tex` emette righe `CVVISUAL|...` nel log.
+Durante la compilazione, `cv_eng.tex` emette righe `CVVISUAL|...` nel log.
 `scripts/check_visual_metrics.py` applica le tolleranze correnti e fallisce
 quando un invariante viene violato.
 
@@ -224,7 +243,7 @@ dense, collisioni e gerarchie poco equilibrate.
 
 ## Parametri utili per modifiche manuali
 
-Modificare prima i parametri nominati nella parte iniziale di `cv.tex`. Evitare
+Modificare prima i parametri nominati nella parte iniziale di `cv_eng.tex`. Evitare
 coordinate assolute locali finché esiste un controllo dedicato.
 
 ### Geometria generale
@@ -320,7 +339,7 @@ Questa sezione è normativa per gli agenti che modificano il CV.
 
 ### Procedura obbligatoria
 
-1. Leggere `cv.tex`, `README.md` e lo stato Git prima di intervenire.
+1. Leggere `cv_eng.tex`, `README.md` e lo stato Git prima di intervenire.
 2. Preservare modifiche esistenti non correlate.
 3. Distinguere tra modifica dei contenuti e modifica del layout.
 4. Per nuovi contenuti, modificare prima `\cvmaincontent` o `\cvsidecontent`.
@@ -373,7 +392,7 @@ Questa sezione è normativa per gli agenti che modificano il CV.
 Un aggiornamento è completo soltanto quando:
 
 - il contenuto richiesto è presente e accurato;
-- `cv.pdf` è stato rigenerato;
+- `cv_eng.pdf` è stato rigenerato;
 - il PDF è di una pagina;
 - lo script delle metriche termina con successo;
 - non sono stati introdotti overflow;

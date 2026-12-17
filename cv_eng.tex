@@ -1,0 +1,797 @@
+\documentclass[10pt]{article}
+
+\usepackage[paperwidth=210.079mm,paperheight=297.127mm,margin=0mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[lf,p,scaled=0.96]{biolinum}
+\usepackage[lining,p]{montserrat}
+\usepackage{textcomp}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{fontawesome5}
+\usepackage{hyperref}
+\usepackage{accsupp}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+\usepackage{microtype}
+\usetikzlibrary{calc}
+
+\definecolor{cvteal}{RGB}{2,129,148}
+\definecolor{cvtrack}{RGB}{221,227,229}
+\definecolor{cvink}{RGB}{28,50,59}
+\definecolor{cvtext}{RGB}{60,69,74}
+
+\graphicspath{{FIGURES/}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\fboxsep}{0pt}
+\pdfpagewidth=210.079mm
+\pdfpageheight=297.127mm
+\hypersetup{
+  pdftitle={Fabio Vulpi - Curriculum Vitae},
+  pdfauthor={Fabio Vulpi},
+  colorlinks=true,urlcolor=cvteal,linkcolor=cvteal
+}
+
+% Layout calibration notes:
+% - The design intentionally uses absolute TikZ coordinates to mirror the
+%   Canva/reference PDF.  When retouching, prefer changing only the named
+%   constants below before moving content coordinates.
+% - The main-column rhythm is measured, not tuned: the content is first boxed
+%   with zero vertical gaps, the remaining height is divided across three
+%   weighted gap types: ordinary content gaps, divider-rule gaps, and
+%   section-title gaps.
+% - Publication link badges compute their height from the text box plus visual
+%   trim offsets. The link artwork is centered in a square inner box whose
+%   center is the badge center.
+\newcommand{\cvpagewidthvalue}{210.079}
+\newcommand{\cvpageheightvalue}{297.127}
+\newcommand{\cvphotomarginvalue}{3.00}
+\newcommand{\cvsidecolumnbasewidthvalue}{49.50}
+\newcommand{\cvmaincolumnbasewidthvalue}{150.08}
+\newlength{\mainsectionrulethickness}
+\setlength{\mainsectionrulethickness}{1.30pt}
+\newcommand{\cvsidebarframerulebasewidthvalue}{0.78}
+\pgfmathsetmacro{\cvsidebarframerulewidthvalue}{\mainsectionrulethickness/1mm}
+\pgfmathsetmacro{\cvsidebarframehalfwidthincreasevalue}{0.5*(\cvsidebarframerulewidthvalue-\cvsidebarframerulebasewidthvalue)}
+\pgfmathsetmacro{\cvsidecolumnwidthvalue}{\cvsidecolumnbasewidthvalue-\cvsidebarframehalfwidthincreasevalue}
+\pgfmathsetmacro{\cvmaincolumnwidthvalue}{\cvmaincolumnbasewidthvalue-\cvsidebarframehalfwidthincreasevalue}
+\newcommand{\cvcolumnrulewidthvalue}{\cvsidebarframerulewidthvalue}
+\pgfmathsetmacro{\cvsidecolumnxvalue}{\cvphotomarginvalue}
+\pgfmathsetmacro{\cvsidecolumnrightvalue}{\cvsidecolumnxvalue+\cvsidecolumnwidthvalue}
+\pgfmathsetmacro{\cvmaincolumnxvalue}{\cvpagewidthvalue-\cvphotomarginvalue-\cvmaincolumnwidthvalue}
+\pgfmathsetmacro{\cvmaincolumnrightvalue}{\cvpagewidthvalue-\cvphotomarginvalue}
+\pgfmathsetmacro{\cvmaincolumncenterxvalue}{\cvmaincolumnxvalue+0.5*\cvmaincolumnwidthvalue}
+\pgfmathsetmacro{\cvcolumnrulexvalue}{0.5*(\cvsidecolumnrightvalue+\cvmaincolumnxvalue)}
+\pgfmathsetmacro{\cvcolumnguttervalue}{0.5*(\cvmaincolumnxvalue-\cvsidecolumnrightvalue-\cvcolumnrulewidthvalue)}
+\newlength{\cvpaperwidth}
+\newlength{\cvpaperheight}
+\newlength{\cvpagemargin}
+\newlength{\cvcolumnrulewidth}
+\newlength{\cvsidebarframerulewidth}
+\newlength{\cvsidecolumnleft}
+\newlength{\cvsidecolumnright}
+\newlength{\cvmaincolumnleft}
+\newlength{\cvmaincolumnright}
+\newlength{\cvcolumnrulecenter}
+\newlength{\cvcolumngutter}
+\setlength{\cvpaperwidth}{\cvpagewidthvalue mm}
+\setlength{\cvpaperheight}{\cvpageheightvalue mm}
+\setlength{\cvpagemargin}{\cvphotomarginvalue mm}
+\setlength{\cvsidebarframerulewidth}{\mainsectionrulethickness}
+\setlength{\cvcolumnrulewidth}{\cvsidebarframerulewidth}
+\setlength{\cvsidecolumnleft}{\cvsidecolumnxvalue mm}
+\setlength{\cvsidecolumnright}{\cvsidecolumnrightvalue mm}
+\setlength{\cvmaincolumnleft}{\cvmaincolumnxvalue mm}
+\setlength{\cvmaincolumnright}{\cvmaincolumnrightvalue mm}
+\setlength{\cvcolumnrulecenter}{\cvcolumnrulexvalue mm}
+\setlength{\cvcolumngutter}{\cvcolumnguttervalue mm}
+\newlength{\cvcontentbottom}
+\newlength{\cvsidebarframetop}
+\newlength{\cvsideframetopinset}
+\newlength{\cvsidebarcontenttop}
+\newlength{\cvmaincontenttop}
+\newlength{\cvsidebarcontentheight}
+\newlength{\cvmaincontentheight}
+\newlength{\cvsidecomputedgap}
+\newlength{\cvsidecomputedpublicationgap}
+\newlength{\cvsidenaturalheight}
+\newlength{\cvsideremainingheight}
+\newlength{\cvsideusedheight}
+\newcommand{\cvsidebarframetopvalue}{39.02}
+\newcommand{\cvsideframetopinsetvalue}{-0.45}
+\pgfmathsetmacro{\cvsidebarcontenttopvalue}{\cvsidebarframetopvalue+\cvsideframetopinsetvalue}
+\setlength{\cvcontentbottom}{292.55mm}
+\setlength{\cvsidebarframetop}{\cvsidebarframetopvalue mm}
+\setlength{\cvsideframetopinset}{\cvsideframetopinsetvalue mm}
+\setlength{\cvsidebarcontenttop}{\cvsidebarcontenttopvalue mm}
+\setlength{\cvmaincontenttop}{38.65mm}
+\setlength{\cvsidebarcontentheight}{\dimexpr\cvcontentbottom-\cvsidebarcontenttop\relax}
+\setlength{\cvmaincontentheight}{\dimexpr\cvcontentbottom-\cvmaincontenttop\relax}
+\newlength{\cvmaincomputedgap}
+\newlength{\cvmaincomputeddividergap}
+\newlength{\cvmaincomputedsectiongap}
+\newlength{\cvmainnaturalheight}
+\newlength{\cvmainremainingheight}
+\newlength{\cvmainweightedgapunit}
+\newlength{\cvmainusedheight}
+\newcount\cvmaingapcount
+\newcount\cvsidegapcount
+\newcount\cvsideordinarygapcount
+\newcount\cvsidepublicationgapcount
+\newcount\cvmainbodygapcount
+\newcount\cvmaindividergapcount
+\newcount\cvmainsectiongapcount
+\newif\ifcvsidemeasuring
+\newif\ifcvmainmeasuring
+\newif\ifcvsuppressmetrics
+\newsavebox{\cvsidemeasurebox}
+\newsavebox{\cvmainmeasurebox}
+% Keep these three shares summing to 1; equal shares produce equal gap sizes.
+\newcommand{\cvmainbodygapshare}{0.2}
+\newcommand{\cvmaindividergapshare}{0.35}
+\newcommand{\cvmainsectiongapshare}{0.45}
+\setlength{\cvsidecomputedgap}{0pt}
+\newcommand{\cvsideobjectgap}{\cvsidecomputedgap}
+\newcommand{\cvsidegap}{%
+  \ifcvsidemeasuring
+    \global\advance\cvsidegapcount by 1
+    \global\advance\cvsideordinarygapcount by 1
+  \fi
+  \vspace{\cvsidecomputedgap}%
+}
+\newcommand{\cvsidepublicationgap}{%
+  \ifcvsidemeasuring
+    \global\advance\cvsidegapcount by 1
+    \global\advance\cvsidepublicationgapcount by 1
+  \fi
+  \vspace{\cvsidecomputedpublicationgap}%
+}
+\newcommand{\cvsideflowgap}{\par\cvsidegap}
+\newcommand{\cvsidestartflowgap}{%
+  \ifcvsidemeasuring
+    \global\advance\cvsidegapcount by 1
+    \global\advance\cvsideordinarygapcount by 1
+  \fi
+  \vspace*{\cvsidecomputedgap}%
+}
+% Sidebar tuning knobs:
+% - \cvsideframetopinsetvalue fine-tunes the sidebar minipage against the top
+%   frame rule; the visible first-heading offset is then completed by the
+%   computed ordinary gap.
+% - \cvsideobjectgap is computed from the measured natural sidebar height, so
+%   title/content boundaries, section-to-section boundaries, skill-subgroup
+%   title/content boundaries, and the start of the sidebar share one rhythm.
+%   Publication-entry gaps use a separately adjustable weight while still
+%   participating in the same exact-height calculation.
+% - \cvsidestartflowgap preserves the first computed gap at minipage top, where
+%   plain \vspace would be discarded.
+% - The remaining \cvside... and \cvskill... constants tune sidebar micro-gaps.
+\newcommand{\cvsidebeforepublicationsgap}{\cvsideflowgap}
+\newcommand{\cvsideheadingcontentgap}{\cvsidegap}
+\newcommand{\cvsidepublicationgapfactor}{1.00}
+\newcommand{\cvsidebodyfontsize}{10.15}
+\newcommand{\cvsidebodybaselineskip}{12.75}
+\newcommand{\cvskillbodybaselineskip}{12.2}
+% Fixed visual trims compensate the top line boxes of the following content
+% objects.  The measured spacing itself remains \cvsideobjectgap; these trims
+% only make selected heading/content visual whitespace match that shared gap.
+\newcommand{\cvaboutheadingcontenttrim}{-1.10mm}
+\newcommand{\cvpublicationheadingtoptrim}{1.15mm}
+\newcommand{\cvpublicationheadingcontenttrim}{-2.15mm}
+% Optical trims: each sidebar block boundary (heading->content,
+% content->heading, skill group->skill group, publication->publication)
+% shows the same visible whitespace in the rendered page.
+\newcommand{\cvaboutheadingopticaltrim}{-1.40pt}
+\newcommand{\cvskillsheadingtoptrim}{0.80pt}
+\newcommand{\cvskillsheadingcontenttrim}{-3.30pt}
+\newcommand{\cvlanguagesheadingtoptrim}{0.70pt}
+\newcommand{\cvlanguagesheadingcontenttrim}{-4.10pt}
+\newcommand{\cvpublicationheadingopticaltoptrim}{-2.40pt}
+\newcommand{\cvpublicationheadingopticalcontenttrim}{-3.40pt}
+\newcommand{\cvskillgroupvspace}{\vspace{0.65mm}}
+\newcommand{\cvthinrulewidth}{0.42pt}
+\newsavebox{\cvskilltablebox}
+\newcommand{\cvlangnamewidth}{15mm}
+\newcommand{\cvlanggradewidth}{6.5mm}
+\newcommand{\cvlangbarheight}{1mm}
+\newlength{\cvlangtrack}
+\newlength{\cvlangfill}
+\newcommand{\cvsidepubentrygap}{\cvsidepublicationgap}
+\newcommand{\cvsidecolumnwidth}{\cvsidecolumnwidthvalue mm}
+\newcommand{\cvmaincolumnwidth}{\cvmaincolumnwidthvalue mm}
+\newcommand{\sideheadingfontsize}{11.6}
+\newcommand{\sideheadingbaselineskip}{13.0}
+\newcommand{\sidearrowheight}{3.25mm}
+\newcommand{\sidearrowboxwidth}{3.6mm}
+\newcommand{\sidearrowxshift}{0.15mm}
+\newcommand{\sidearrowtrimleft}{59.37bp}
+\newcommand{\sidearrowtrimbottom}{190.74bp}
+\newcommand{\sidearrowtrimright}{59.37bp}
+\newcommand{\sidearrowtrimtop}{174.74bp}
+\newcommand{\pubiconwidth}{4.3mm}
+\newcommand{\pubiconboxwidth}{4.4mm}
+\newcommand{\pubicongap}{1.10mm}
+\newcommand{\sideheadingtextoffset}{5.5mm}
+\newcommand{\sideheadinggap}{\dimexpr\sideheadingtextoffset-\sidearrowboxwidth\relax}
+\newcommand{\pubheadinggap}{\dimexpr\pubiconboxwidth+\pubicongap-\orcidboxwidth\relax}
+\newcommand{\cvsidebarframeleftvalue}{-9.32}
+\newcommand{\cvsidebarframerightvalue}{\cvcolumnrulexvalue}
+\newcommand{\cvsidebarframebottomvalue}{293.64}
+\newcommand{\cvsidebarframeradius}{3.5mm}
+\newcommand{\cvsidebarframecutleftvalue}{-0.45}
+\newcommand{\cvsidebarframecutrightvalue}{7.20}
+\newcommand{\cvsidebarframecutrisevalue}{1.50}
+\newcommand{\cvsidebarframecutdropvalue}{5.40}
+\newcommand{\publinkiconsize}{3.95mm}
+\newcommand{\pubiconartwidth}{\publinkiconsize}
+\newcommand{\pubiconartxshift}{0pt}
+\newcommand{\pubiconartyshift}{0pt}
+\newcommand{\pubicontrimleft}{0bp}
+\newcommand{\pubicontrimbottom}{0bp}
+\newcommand{\pubicontrimright}{0bp}
+\newcommand{\pubicontrimtop}{0bp}
+\newcommand{\orcidboxwidth}{3.90mm}
+\newcommand{\orcidartsize}{3.85mm}
+\newcommand{\orcidurl}{https://orcid.org/0000-0002-0216-8398}
+\newcommand{\orcidtrimleft}{0bp}
+\newcommand{\orcidtrimbottom}{0bp}
+\newcommand{\orcidtrimright}{0bp}
+\newcommand{\orcidtrimtop}{0bp}
+\newcommand{\pubtextwidth}{\dimexpr\cvsidecolumnwidth-\pubiconboxwidth-\pubicongap\relax}
+\newcommand{\publineheight}{12.25}
+\newcommand{\pubentrygap}{\cvsidepubentrygap}
+\newcommand{\pubboxvisualtoptrim}{0.04mm}
+\newcommand{\pubboxvisualbottomtrim}{0.12mm}
+\newlength{\sectiontitlegap}
+\newlength{\sectionrulewidth}
+\newlength{\sectionruleraise}
+\newsavebox{\sectiontitlebox}
+\newsavebox{\sideheadingtextbox}
+\newsavebox{\sidearrowtextbox}
+\newsavebox{\pubheadingtextbox}
+\newlength{\sideheadingheight}
+\newlength{\sidearrowraise}
+\newlength{\pubheadingheight}
+\newlength{\orcidraise}
+\setlength{\sectiontitlegap}{1.85mm}
+\newlength{\pubiconcenterx}
+\setlength{\pubiconcenterx}{\dimexpr\pubiconwidth/2\relax}
+
+\newcommand{\bio}{\fontfamily{LinuxBiolinumT-LF}\selectfont}
+\newcommand{\sans}{\fontfamily{Montserrat-LF}\selectfont}
+\renewcommand{\familydefault}{LinuxBiolinumT-LF}
+\newcommand{\wide}[1]{{\sans\bfseries\textls[180]{#1}}}
+% Link underlines take no depth: descenders in a link (e.g. "Ingeniarius")
+% would otherwise push the following line down and break the main rhythm.
+\newcommand{\cvlink}[2]{\href{#1}{\raisebox{0pt}[\height][0pt]{\textcolor{cvteal}{\underline{#2}}}}}
+\newcommand{\cvheaderheightvalue}{36.10}
+\newcommand{\cvheadernameyvalue}{4.41}
+\newcommand{\cvheadernamefontsize}{27.4}
+\newcommand{\cvheadernamebaselineskip}{29.2}
+\newcommand{\cvheadersubtitleyvalue}{16.41}
+\newcommand{\cvheadersubtitlefontsize}{13.0}
+\newcommand{\cvheadersubtitlebaselineskip}{14.0}
+\newcommand{\cvheadercontactbottomgapvalue}{4.55}
+\newcommand{\cvheadercontactrowgapvalue}{5.70}
+\newcommand{\cvheaderitemfontsize}{8.0}
+\newcommand{\cvheaderitembaselineskip}{9.2}
+\newcommand{\cvheaderitemicongap}{1.05mm}
+\pgfmathsetmacro{\cvheadertextcenterxvalue}{\cvmaincolumncenterxvalue+0.45}
+\pgfmathsetmacro{\cvheadercontactleftxvalue}{\cvmaincolumnxvalue+0.88}
+\pgfmathsetmacro{\cvheadercontactcenterxvalue}{\cvmaincolumncenterxvalue+2.20}
+\pgfmathsetmacro{\cvheadercontactrightxvalue}{\cvmaincolumnrightvalue-0.80}
+\pgfmathsetmacro{\cvheadercontactrowtwoyvalue}{\cvheaderheightvalue-\cvheadercontactbottomgapvalue}
+\pgfmathsetmacro{\cvheadercontactrowoneyvalue}{\cvheadercontactrowtwoyvalue-\cvheadercontactrowgapvalue}
+\newcommand{\cvheadernamefont}{\sans\bfseries\fontsize{\cvheadernamefontsize}{\cvheadernamebaselineskip}\selectfont}
+\newcommand{\cvheadersubtitlefont}{\sans\fontseries{semibold}\fontsize{\cvheadersubtitlefontsize}{\cvheadersubtitlebaselineskip}\selectfont}
+
+\newcommand{\headericon}[1]{%
+  \mbox{%
+    \BeginAccSupp{ActualText={}}%
+    \textcolor{white}{\faIcon{#1}}%
+    \EndAccSupp{}%
+  }%
+}
+\newcommand{\headertextseparator}{%
+  \BeginAccSupp{method=hex,unicode,ActualText=000A,space}%
+  \EndAccSupp{}%
+}
+\newcommand{\headeritem}[2]{%
+  {\sans\fontseries{regular}\fontsize{\cvheaderitemfontsize}{\cvheaderitembaselineskip}\selectfont
+  \headericon{#1}\hspace{\cvheaderitemicongap}%
+  \mbox{#2}\headertextseparator}%
+}
+
+\makeatletter
+\newcommand{\cvmetricdim}[2]{%
+  \ifcvsuppressmetrics
+  \else
+    \begingroup
+    \dimen@=\dimexpr#2\relax
+    \typeout{CVVISUAL|#1|\strip@pt\dimen@ pt}%
+    \endgroup
+  \fi
+}
+\newcommand{\cvframeconstraintmetrics}{%
+  \cvmetricdim{sidebar_rule_delta_pt}{\cvsidebarframerulewidth-\mainsectionrulethickness}%
+  \cvmetricdim{sidebar_content_bottom_delta_pt}{\cvsidebarcontenttop+\cvsidebarcontentheight-\cvcontentbottom}%
+  \cvmetricdim{main_content_bottom_delta_pt}{\cvmaincontenttop+\cvmaincontentheight-\cvcontentbottom}%
+  \cvmetricdim{sidebar_top_inset_pt}{\cvsidebarcontenttop-\cvsidebarframetop}%
+  \cvmetricdim{sidebar_top_inset_delta_pt}{\cvsidebarcontenttop-\cvsidebarframetop-\cvsideframetopinset}%
+  \cvmetricdim{page_margin_left_delta_pt}{\cvsidecolumnleft-\cvpagemargin}%
+  \cvmetricdim{page_margin_right_delta_pt}{\cvpaperwidth-\cvmaincolumnright-\cvpagemargin}%
+  \cvmetricdim{page_margin_symmetry_delta_pt}{\cvsidecolumnleft-\cvpaperwidth+\cvmaincolumnright}%
+  \cvmetricdim{column_gutter_left_delta_pt}{\cvcolumnrulecenter-\cvcolumnrulewidth/2-\cvsidecolumnright-\cvcolumngutter}%
+  \cvmetricdim{column_gutter_right_delta_pt}{\cvmaincolumnleft-\cvcolumnrulecenter-\cvcolumnrulewidth/2-\cvcolumngutter}%
+}
+
+\newcommand{\cvmaingap}{%
+  \ifcvmainmeasuring
+    \global\advance\cvmaingapcount by 1
+    \global\advance\cvmainbodygapcount by 1
+  \fi
+  \vspace{\cvmaincomputedgap}%
+}
+
+\newcommand{\cvmainsectiongap}{%
+  \ifcvmainmeasuring
+    \global\advance\cvmaingapcount by 1
+    \global\advance\cvmainsectiongapcount by 1
+  \fi
+  \vspace{\cvmaincomputedsectiongap}%
+}
+
+\newcommand{\cvmaindividergap}{%
+  \ifcvmainmeasuring
+    \global\advance\cvmaingapcount by 1
+    \global\advance\cvmaindividergapcount by 1
+  \fi
+  \vspace{\cvmaincomputeddividergap}%
+}
+
+\newcommand{\cvmainflowgap}{\par\cvmaingap}
+\newcommand{\cvmainsectionflowgap}{\par\cvmainsectiongap}
+
+\newcommand{\cvpreparemainlayout}{%
+  \setlength{\cvmaincomputedgap}{0pt}%
+  \setlength{\cvmaincomputeddividergap}{0pt}%
+  \setlength{\cvmaincomputedsectiongap}{0pt}%
+  \global\cvmaingapcount=0
+  \global\cvmainbodygapcount=0
+  \global\cvmaindividergapcount=0
+  \global\cvmainsectiongapcount=0
+  \cvmainmeasuringtrue
+  \cvsuppressmetricstrue
+  \sbox{\cvmainmeasurebox}{%
+    \begin{minipage}[t]{\cvmaincolumnwidth}
+      \cvmaincontent
+    \end{minipage}}%
+  \cvsuppressmetricsfalse
+  \cvmainmeasuringfalse
+  \setlength{\cvmainnaturalheight}{\dimexpr\ht\cvmainmeasurebox+\dp\cvmainmeasurebox\relax}%
+  \setlength{\cvmainremainingheight}{\dimexpr\cvmaincontentheight-\cvmainnaturalheight\relax}%
+  \ifnum\cvmaingapcount>0
+    \pgfmathsetlength{\cvmainweightedgapunit}{\cvmainremainingheight/(\the\cvmainbodygapcount*\cvmainbodygapshare+\the\cvmaindividergapcount*\cvmaindividergapshare+\the\cvmainsectiongapcount*\cvmainsectiongapshare)}%
+    \pgfmathsetlength{\cvmaincomputedgap}{\cvmainweightedgapunit*\cvmainbodygapshare}%
+    \pgfmathsetlength{\cvmaincomputeddividergap}{\cvmainweightedgapunit*\cvmaindividergapshare}%
+    \pgfmathsetlength{\cvmaincomputedsectiongap}{\cvmainweightedgapunit*\cvmainsectiongapshare}%
+  \else
+    \setlength{\cvmaincomputedgap}{0pt}%
+    \setlength{\cvmaincomputeddividergap}{0pt}%
+    \setlength{\cvmaincomputedsectiongap}{0pt}%
+  \fi
+  \setlength{\cvmainusedheight}{\dimexpr\cvmainnaturalheight+\number\cvmainbodygapcount\cvmaincomputedgap+\number\cvmaindividergapcount\cvmaincomputeddividergap+\number\cvmainsectiongapcount\cvmaincomputedsectiongap\relax}%
+  \cvmetricdim{main_auto_gap_count_pt}{\number\cvmaingapcount pt}%
+  \cvmetricdim{main_auto_body_gap_count_pt}{\number\cvmainbodygapcount pt}%
+  \cvmetricdim{main_auto_divider_gap_count_pt}{\number\cvmaindividergapcount pt}%
+  \cvmetricdim{main_auto_section_gap_count_pt}{\number\cvmainsectiongapcount pt}%
+  \cvmetricdim{main_auto_gap_pt}{\cvmaincomputedgap}%
+  \cvmetricdim{main_auto_divider_gap_pt}{\cvmaincomputeddividergap}%
+  \cvmetricdim{main_auto_section_gap_pt}{\cvmaincomputedsectiongap}%
+  \cvmetricdim{main_auto_gap_balance_delta_pt}{\cvmainusedheight-\cvmaincontentheight}%
+}
+
+\newcommand{\cvpreparesidelayout}{%
+  \setlength{\cvsidecomputedgap}{0pt}%
+  \setlength{\cvsidecomputedpublicationgap}{0pt}%
+  \global\cvsidegapcount=0
+  \global\cvsideordinarygapcount=0
+  \global\cvsidepublicationgapcount=0
+  \cvsidemeasuringtrue
+  \cvsuppressmetricstrue
+  \sbox{\cvsidemeasurebox}{%
+    \begin{minipage}[t]{\cvsidecolumnwidth}
+      \cvsidecontent
+    \end{minipage}}%
+  \cvsuppressmetricsfalse
+  \cvsidemeasuringfalse
+  \setlength{\cvsidenaturalheight}{\dimexpr\ht\cvsidemeasurebox+\dp\cvsidemeasurebox\relax}%
+  \setlength{\cvsideremainingheight}{\dimexpr\cvsidebarcontentheight-\cvsidenaturalheight\relax}%
+  \ifnum\cvsidegapcount>0
+    \pgfmathsetlength{\cvsidecomputedgap}{\cvsideremainingheight/(\the\cvsideordinarygapcount+\the\cvsidepublicationgapcount*\cvsidepublicationgapfactor)}%
+    \pgfmathsetlength{\cvsidecomputedpublicationgap}{\cvsidecomputedgap*\cvsidepublicationgapfactor}%
+  \else
+    \setlength{\cvsidecomputedgap}{0pt}%
+    \setlength{\cvsidecomputedpublicationgap}{0pt}%
+  \fi
+  \setlength{\cvsideusedheight}{\dimexpr\cvsidenaturalheight+\number\cvsideordinarygapcount\cvsidecomputedgap+\number\cvsidepublicationgapcount\cvsidecomputedpublicationgap\relax}%
+  \cvmetricdim{sidebar_auto_gap_count_pt}{\number\cvsidegapcount pt}%
+  \cvmetricdim{sidebar_auto_ordinary_gap_count_pt}{\number\cvsideordinarygapcount pt}%
+  \cvmetricdim{sidebar_auto_publication_gap_count_pt}{\number\cvsidepublicationgapcount pt}%
+  \cvmetricdim{sidebar_auto_gap_pt}{\cvsidecomputedgap}%
+  \cvmetricdim{sidebar_auto_publication_gap_pt}{\cvsidecomputedpublicationgap}%
+  \cvmetricdim{sidebar_auto_gap_balance_delta_pt}{\cvsideusedheight-\cvsidebarcontentheight}%
+}
+
+\newcommand{\sideheading}[1]{%
+  \sbox{\sideheadingtextbox}{\sans\bfseries\fontsize{\sideheadingfontsize}{\sideheadingbaselineskip}\selectfont #1}%
+  \setlength{\sideheadingheight}{\dimexpr\ht\sideheadingtextbox+\dp\sideheadingtextbox\relax}%
+  \setlength{\sidearrowraise}{\dimexpr-\dp\sideheadingtextbox-(\sidearrowheight-\sideheadingheight)/2\relax}%
+  \sbox{\sidearrowtextbox}{%
+    \raisebox{\sidearrowraise}{%
+      \includegraphics[
+        height=\sidearrowheight,
+        keepaspectratio,
+        trim=\sidearrowtrimleft{} \sidearrowtrimbottom{} \sidearrowtrimright{} \sidearrowtrimtop{},
+        clip
+      ]{CV_side_arrow.png}}}%
+  \cvmetricdim{sideheading_arrow_height_delta_pt}{\ht\sidearrowtextbox+\dp\sidearrowtextbox-\sidearrowheight}%
+  \nointerlineskip
+  \noindent
+  \makebox[\sidearrowboxwidth][c]{\hspace{\sidearrowxshift}\usebox{\sidearrowtextbox}}%
+  \hspace{\sideheadinggap}\usebox{\sideheadingtextbox}\par
+  \cvsideheadingcontentgap
+}
+
+\newcommand{\skillgroup}[2]{%
+  {\bfseries\color{cvink}\fontsize{11.0}{12.3}\selectfont\raggedright #1\par}
+  \cvskillgroupvspace
+  {\fontsize{\cvsidebodyfontsize}{\cvskillbodybaselineskip}\selectfont\raggedright #2\par}
+}
+
+% A rule occupies its own narrow column so the stretchable spaces on both
+% sides of each rule are identical. Outer cells sit at the text margins.
+\newcommand{\skillsep}{&\color{cvteal}\vrule width\cvthinrulewidth\relax&}
+\newcommand{\skilltable}[2][lcr]{%
+  \begingroup
+  \setlength{\tabcolsep}{0pt}%
+  \sbox{\cvskilltablebox}{%
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}#2\end{tabular*}}%
+  \cvmetricdim{skill_table_width_delta_pt}{\wd\cvskilltablebox-\linewidth}%
+  \noindent\usebox{\cvskilltablebox}\par
+  \endgroup
+}
+
+% Ordinal CEFR scale. The displayed grade is the only input to the bar.
+\@namedef{cvlevelA1}{1}\@namedef{cvlevelA2}{2}
+\@namedef{cvlevelB1}{3}\@namedef{cvlevelB2}{4}
+\@namedef{cvlevelC1}{5}\@namedef{cvlevelC2}{6}
+\newcommand{\languagelevel}[2]{%
+  \begingroup
+  \fontsize{\cvsidebodyfontsize}{12.4}\selectfont
+  \ifcsname cvlevel#2\endcsname\else
+    \PackageError{cv}{Unknown CEFR level '#2'}{Use A1, A2, B1, B2, C1 or C2.}%
+  \fi
+  \edef\cvlangrank{\@nameuse{cvlevel#2}}%
+  \setlength{\cvlangtrack}{\dimexpr\linewidth-\cvlangnamewidth-\cvlanggradewidth\relax}%
+  \setlength{\cvlangfill}{\dimexpr\cvlangtrack*\cvlangrank/6\relax}%
+  \cvmetricdim{language_level_pt}{\cvlangrank pt}%
+  \cvmetricdim{language_track_width_pt}{\cvlangtrack}%
+  \cvmetricdim{language_fill_width_pt}{\cvlangfill}%
+  \noindent\makebox[\cvlangnamewidth][l]{#1}%
+  \raisebox{\dimexpr\fontcharht\font`H/2-\cvlangbarheight/2\relax}{%
+    \begin{tikzpicture}[rounded corners=0.45mm]
+      \fill[cvtrack] (0,0) rectangle (\cvlangtrack,\cvlangbarheight);
+      \fill[cvteal] (0,0) rectangle (\cvlangfill,\cvlangbarheight);
+    \end{tikzpicture}}%
+  \makebox[\cvlanggradewidth][r]{\textbf{#2}}\par
+  \endgroup
+}
+
+\newsavebox{\pubtextbox}
+\newsavebox{\pubiconbox}
+\newlength{\pubboxheight}
+\newlength{\pubiconraise}
+
+\newcommand{\pubicon}[1]{%
+  \begin{tikzpicture}[baseline=(current bounding box.north)]
+    \path[fill=cvteal,rounded corners=1.0mm] (0pt,0pt) rectangle (\pubiconwidth,-#1);
+    \node[inner sep=0pt,anchor=center,overlay]
+      at ($(\pubiconcenterx,-0.5*#1)+(\pubiconartxshift,\pubiconartyshift)$) {%
+        \makebox[\pubiconwidth][c]{%
+          \includegraphics[
+            width=\pubiconartwidth,
+            height=\pubiconartwidth,
+            keepaspectratio,
+            trim=\pubicontrimleft{} \pubicontrimbottom{} \pubicontrimright{} \pubicontrimtop{},
+            clip
+          ]{CV_link_icon.png}}};
+    \path[use as bounding box] (0pt,0pt) rectangle (\pubiconwidth,-#1);
+  \end{tikzpicture}%
+}
+
+\newcommand{\orcidicon}{%
+  \makebox[\orcidboxwidth][c]{%
+    \href{\orcidurl}{%
+      \raisebox{\orcidraise}{%
+        \includegraphics[
+          height=\orcidartsize,
+          trim=\orcidtrimleft{} \orcidtrimbottom{} \orcidtrimright{} \orcidtrimtop{},
+          clip
+        ]{CV_orcid_icon.png}}}}%
+}
+
+\newcommand{\pubheading}[1]{%
+  \sbox{\pubheadingtextbox}{\sans\bfseries\fontsize{\sideheadingfontsize}{\sideheadingbaselineskip}\selectfont #1}%
+  \setlength{\pubheadingheight}{\dimexpr\ht\pubheadingtextbox+\dp\pubheadingtextbox\relax}%
+  \setlength{\orcidraise}{\dimexpr-\dp\pubheadingtextbox+(\pubheadingheight-\orcidartsize)/2\relax}%
+  \nointerlineskip
+  \noindent
+  \orcidicon%
+  \hspace{\pubheadinggap}\usebox{\pubheadingtextbox}\par
+  \cvsideheadingcontentgap
+}
+
+\newcommand{\publication}[3]{%
+  \sbox{\pubtextbox}{%
+    \begin{minipage}[t]{\pubtextwidth}\vspace{0pt}\raggedright\fontsize{\cvsidebodyfontsize}{\publineheight}\selectfont #3\end{minipage}}%
+  \setlength{\pubboxheight}{\dimexpr\ht\pubtextbox+\dp\pubtextbox-\pubboxvisualtoptrim-\pubboxvisualbottomtrim\relax}%
+  \sbox{\pubiconbox}{#2{\pubboxheight}}%
+  \setlength{\pubiconraise}{\dimexpr\ht\pubtextbox-\pubboxvisualtoptrim-\ht\pubiconbox\relax}%
+  \cvmetricdim{publication_height_delta_pt}{\pubboxheight-\ht\pubtextbox-\dp\pubtextbox+\pubboxvisualtoptrim+\pubboxvisualbottomtrim}%
+  \cvmetricdim{publication_icon_center_delta_pt}{\pubiconcenterx-\pubiconwidth/2}%
+  \cvmetricdim{publication_icon_art_size_delta_pt}{\pubiconartwidth-\publinkiconsize}%
+  \cvmetricdim{publication_top_delta_pt}{\pubiconraise+\ht\pubiconbox-\ht\pubtextbox+\pubboxvisualtoptrim}%
+  \cvmetricdim{publication_bottom_delta_pt}{\pubiconraise-\dp\pubiconbox+\dp\pubtextbox-\pubboxvisualbottomtrim}%
+  \noindent
+  \raisebox{\pubiconraise}{\makebox[\pubiconboxwidth][l]{\href{#1}{\usebox{\pubiconbox}}}}%
+  \hspace{\pubicongap}%
+  \usebox{\pubtextbox}%
+  \par\cvsidepubentrygap
+}
+
+\newcommand{\pubbreak}{\penalty0\ }
+% Publication year and citation count (OpenAlex), flushed right on the title's last line.
+\newcommand{\pubstats}[2]{%
+  \unskip\nobreak\hfil\penalty50\hskip0.4em\hbox{}\nobreak\hfill
+  \mbox{{\fontsize{7.6}{\publineheight}\selectfont #1}\hspace{0.25em}\textcolor{cvteal}{\textbf{#2}~cit.}}{\parfillskip=0pt\par}}
+
+\newcommand{\mainsection}[1]{%
+  \sbox{\sectiontitlebox}{\color{cvteal}\wide{\fontsize{17.2}{18}\selectfont #1}}%
+  \setlength{\sectionrulewidth}{\dimexpr\linewidth-\wd\sectiontitlebox-2\sectiontitlegap\relax}%
+  \setlength{\sectionrulewidth}{0.5\sectionrulewidth}%
+  \setlength{\sectionruleraise}{\dimexpr\ht\sectiontitlebox/2-\dp\sectiontitlebox/2-\mainsectionrulethickness/2\relax}%
+  \cvmetricdim{mainsection_rule_center_delta_pt}{\sectionruleraise+\mainsectionrulethickness/2-\ht\sectiontitlebox/2+\dp\sectiontitlebox/2}%
+  \noindent\makebox[\linewidth][l]{%
+    \raisebox{\sectionruleraise}{\textcolor{cvteal}{\rule{\sectionrulewidth}{\mainsectionrulethickness}}}%
+    \hspace{\sectiontitlegap}\usebox{\sectiontitlebox}%
+    \hspace{\sectiontitlegap}\raisebox{\sectionruleraise}{\textcolor{cvteal}{\rule{\sectionrulewidth}{\mainsectionrulethickness}}}%
+  }\par\cvmainsectiongap
+}
+
+\newcommand{\cveducationtitle}{\fontsize{12.4}{13.4}\selectfont\bfseries}
+\newcommand{\cvjobtitle}{\sans\fontsize{13.1}{15.0}\selectfont\bfseries\color{cvink}}
+% Optical trims for Biolinum-titled entries (education, certificates): their
+% strut is taller than the visible caps, so the gap after a divider looked
+% ~0.7pt larger and the title-to-institution gap ~0.8pt smaller than in the
+% Montserrat job entries.  \jobentry resets both to zero.
+\newcommand{\cventrytoptrim}{-0.70pt}
+\newcommand{\cventrytitletrim}{0.80pt}
+\newcommand{\entry}[6][\cveducationtitle]{%
+  \vspace{\cventrytoptrim}%
+  \nointerlineskip
+  \noindent
+  {#1\strut #2}%
+  \hfill{\fontsize{11.0}{12.0}\selectfont\strut #3}\par
+  \vspace{\cventrytitletrim}%
+  \cvmaingap
+  {\fontsize{11.0}{12.0}\selectfont\strut #4\textcolor{cvtext}{\ - #5}}\par
+  \cvmaingap
+  {\color{cvtext}\fontsize{10.03}{13.20}\selectfont\raggedright #6\par}
+}
+
+\newcommand{\jobentry}[5]{%
+  \begingroup
+  \renewcommand{\cventrytoptrim}{0pt}%
+  \renewcommand{\cventrytitletrim}{0pt}%
+  \entry[\cvjobtitle]{#1}{#2}{#3}{#4}{\cvitems #5\cvitemsend}%
+  \endgroup
+}
+
+\newcommand{\divider}{%
+  \cvmetricdim{divider_gap_delta_pt}{\cvmaincomputeddividergap-\cvmaincomputeddividergap}%
+  \par\cvmaindividergap\nointerlineskip\noindent\textcolor{cvteal}{\rule{\linewidth}{\cvthinrulewidth}}\par\cvmaindividergap
+}
+
+\newcommand{\cvitems}{%
+  \begin{itemize}[leftmargin=4mm,labelsep=1.5mm,itemsep=0.5mm,topsep=0pt,partopsep=0pt,parsep=0pt,label=\textcolor{cvteal}{\textbullet}]
+}
+\newcommand{\cvitemsend}{\end{itemize}}
+
+\newcommand{\certificateentry}[3]{%
+  \vspace{\cventrytoptrim}%
+  \nointerlineskip
+  \noindent{\fontsize{11.0}{12.0}\selectfont\strut #1}%
+  \hfill{\fontsize{11.0}{12.0}\selectfont\strut #2}\par
+  \if\relax\detokenize{#3}\relax\else
+    \cvmaingap
+    {\color{cvtext}\fontsize{10.03}{13.20}\selectfont\raggedright\noindent\strut #3\par}
+  \fi
+}
+
+\newcommand{\cvsidecontent}{%
+  \color{cvtext}
+  \cvsidestartflowgap
+  \sideheading{PROFILE}
+  \vspace{\dimexpr\cvaboutheadingcontenttrim+\cvaboutheadingopticaltrim\relax}
+  {\fontsize{\cvsidebodyfontsize}{\cvsidebodybaselineskip}\selectfont\raggedright
+  I integrate avionics and develop flight control software for UAV/UAS platforms. Background in ISO 26262 functional safety for automotive ECUs and robotics research (ROS, machine learning) with CNR-STIIMA.\par
+  I tackle new problems by asking the right questions and turning them into results with my team.\par}
+
+  \cvsideflowgap
+  \vspace{\cvskillsheadingtoptrim}
+  \sideheading{SKILLS}
+  \vspace{\cvskillsheadingcontenttrim}
+  \skillgroup{Avionics \& robotics}{%
+    \skilltable{ArduPilot \skillsep PX4\\
+                MAVLink   \skillsep QGroundControl\\
+                ROS       \skillsep Sensor fusion}}
+  \cvsideflowgap
+  \skillgroup{Programming \& tools}{%
+    \skilltable[lcccr]{Python  \skillsep C/C++      \skillsep C\#\\
+                       PyTorch \skillsep TensorFlow \skillsep scikit-learn\\
+                       Git     \skillsep Arduino    \skillsep Linux}}
+  \cvsideflowgap
+  \skillgroup{Safety \& systems}{%
+    \skilltable[lcccr]{ISO 26262 \skillsep HARA    \skillsep FMEA\\
+                       AUTOSAR   \skillsep V-model \skillsep DOORS}}
+  \cvsideflowgap
+  \skillgroup{Modeling \& simulation}{%
+    \skilltable{MATLAB   \skillsep Ansys Fluent\\
+                Simulink \skillsep Wolfram Mathematica}}
+  \cvsideflowgap
+  \skillgroup{CAD \& electronics}{%
+    \skilltable{AutoCAD    \skillsep Autodesk Inventor\\
+                SolidWorks \skillsep EAGLE}}
+
+  \cvsideflowgap
+  \vspace{\cvlanguagesheadingtoptrim}
+  \sideheading{LANGUAGES}
+  \vspace{\cvlanguagesheadingcontenttrim}
+  \languagelevel{Italian}{C2}
+  \languagelevel{English}{C1}
+  \languagelevel{German}{A2}
+
+  \cvsidebeforepublicationsgap
+  \vspace{\dimexpr\cvpublicationheadingtoptrim+\cvpublicationheadingopticaltoptrim\relax}
+  \pubheading{PUBLICATIONS}
+  \vspace{\dimexpr\cvpublicationheadingcontenttrim+\cvpublicationheadingopticalcontenttrim\relax}
+  \publication{https://ieeexplore.ieee.org/document/9988271}{\pubicon}{Kalman Supervised Network for\pubbreak Improved Model Predictions.\pubstats{2022}{2}}
+  \publication{https://www.sciencedirect.com/science/article/abs/pii/S016816992200727X}{\pubicon}{An RGB-D multi-view\pubbreak perspective for autonomous\pubbreak agricultural~robots.\pubstats{2022}{51}}
+  \publication{https://onlinelibrary.wiley.com/doi/abs/10.1002/rob.22054}{\pubicon}{On the role of feature and\pubbreak signal selection for terrain\pubbreak learning in planetary\pubbreak exploration~robots.\pubstats{2021}{41}}
+  \publication{https://www.sciencedirect.com/science/article/abs/pii/S0022489820301117}{\pubicon}{Recurrent and convolutional\pubbreak neural networks for deep\pubbreak terrain classification by\pubbreak autonomous~robots.\pubstats{2021}{74}}
+  \publication{https://ieeexplore.ieee.org/abstract/document/8935386}{\pubicon}{Wearable Inertial Sensors for\pubbreak Range of Motion Assessment.\pubstats{2019}{53}}
+}
+
+\newcommand{\cvmaincontent}{%
+  \mainsection{WORK EXPERIENCE}
+  \jobentry{Electro-Avionics Engineer}{02/2026 - current}
+    {\cvlink{https://uas.srl/about-us/}{Unmanned Aero Systems s.r.l.}}
+    {Brindisi (IT)}
+    {\item Size, select and integrate UAV avionics, including data links, servo actuators, inertial measurement units (IMUs) and onboard controllers.
+     \item Configure and tune UAV autopilots (PID loops) and develop custom flight control logic.
+     \item Customize ground control station (GCS) software for telemetry and mission management.
+     \item Validate flight software through SITL/HITL simulation and flight testing.}
+  \divider
+  \jobentry{Experienced Consultant -- Functional Safety}{10/2024 - 02/2026}
+    {\cvlink{https://www.amaris.com/}{Amaris Consulting}}
+    {Turin (IT)}
+    {\item Led HARA and FMEA reviews, derived ASIL ratings and safety goals, and validated vehicle safety requirements against ISO 26262:2018.
+     \item Helped define functional safety concepts and Development Interface Agreements (DIAs) with suppliers.}
+  \divider
+  \jobentry{Software System Engineer}{01/2023 - 10/2024}
+    {\cvlink{https://www.bosch.it/}{Bosch CVIT}}
+    {Bari (IT)}
+    {\item Applied ISO 26262 and the V-model to AUTOSAR embedded software for engine control units (ECU) and battery management systems (BMS) for light- and heavy-duty diesel and electric vehicles.
+     \item Developed machine learning features for passive keyless entry and gesture-based trunk release using signal processing and device tracking.}
+  \divider
+  \jobentry{Software Automation Engineer}{11/2022 - 01/2023}
+    {\cvlink{https://www.linksmt.it/}{Links Management \& Technology}}
+    {Bari (IT)}
+    {\item Developed a Gaussian mixture model for anomaly detection in large-scale lighting systems.
+     \item Analyzed system-wide trends in Python and managed code with Git/GitHub.}
+
+  \cvmainsectionflowgap
+  \mainsection{EDUCATION}
+  \entry{Ph.D. in Mechanical Engineering and Management}{11/2019 - 04/2023}
+    {\cvlink{https://www.poliba.it/}{Polytechnic of Bari}}
+    {Bari (IT)}
+    {Led hardware and software development for three EU robotics projects with \cvlink{https://www.stiima.cnr.it/}{CNR-STIIMA}.
+    \cvitems
+      \item \cvlink{https://www.ade-project.eu/}{ADE} -- Trained deep learning models (CNN, RNN) to classify terrain from rover sensor data.
+      \item \cvlink{https://www.atlas-h2020.eu/}{ATLAS} -- Fused RGB-D, IMU and RTK GPS data in ROS to map agricultural fields in 3D.
+      \item \cvlink{https://antonio-project.eu/}{ANTONIO} -- Processed signals and images for robotic crop monitoring.
+    \cvitemsend}
+  \divider
+  \entry{Master of Science in Mechanical Engineering}{10/2017 - 10/2019}
+    {\cvlink{https://www.nyu.edu/}{NYU Tandon}\textcolor{cvtext}{\ - New York (US), GPA 3.952/4}\hfill \cvlink{https://www.poliba.it/}{Polytechnic of Bari}}
+    {Bari (IT), 110/110 with honors}
+    {Double degree with a Mechatronics and Robotics track in Bari. Designed a wearable inertial sensor system and developed calibration algorithms to measure upper-limb range of motion.}
+  \divider
+  \entry{Bachelor's Degree in Mechanical Engineering}{07/2014 - 07/2017}
+    {\cvlink{https://www.poliba.it/}{Polytechnic of Bari}}
+    {Bari (IT)\hfill 109/110}
+    {Modeled and simulated the nonlinear dynamics of oscillators with a bistable potential.}
+
+  \cvmainsectionflowgap
+  \mainsection{CERTIFICATES}
+  \certificateentry{\cvlink{https://www.micropilot.com/}{MicroPilot}\textcolor{cvtext}{\ - Autopilot Training Program}}
+    {Certificate of Completion - 02/2026}
+    {Five-day course: autopilot installation and checkout, HORIZONmp GCS configuration, feedback gain tuning and flight testing with a small UAV.}
+  \divider
+  \certificateentry{\cvlink{https://www.ingeniarius.pt/}{Ingeniarius Ltd}\textcolor{cvtext}{\ - Porto (PT)}}
+    {RobotCraft First Place Award - 08/2022}
+    {Built an autonomous maze-solving robot with my team using ROS, LiDAR SLAM and Arduino motor control. Implemented real-time mapping and path planning in C++ and Python.}
+  \divider
+  \certificateentry{\cvlink{https://www.poliba.it/}{Polytechnic of Bari}\textcolor{cvtext}{\ - State Examination}}
+    {Licensed Industrial Engineer (IT) - 2019}{}
+}
+
+\makeatother
+\begin{document}
+\null
+\cvpreparemainlayout
+\cvpreparesidelayout
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(current page.north west)}]
+  \cvframeconstraintmetrics
+  \fill[cvteal] (0,0) rectangle (\cvpagewidthvalue,\cvheaderheightvalue);
+  \draw[cvteal,line width=\cvsidebarframerulewidth,rounded corners=\cvsidebarframeradius]
+    (\cvsidebarframeleftvalue,\cvsidebarframetopvalue) rectangle (\cvsidebarframerightvalue,\cvsidebarframebottomvalue);
+  \fill[white]
+    (\cvsidebarframecutleftvalue,\cvsidebarframetopvalue-\cvsidebarframecutrisevalue)
+    -- (\cvsidebarframecutrightvalue,\cvsidebarframetopvalue+\cvsidebarframecutdropvalue)
+    -- (\cvsidebarframecutleftvalue,\cvsidebarframetopvalue+\cvsidebarframecutdropvalue)
+    -- cycle;
+
+  \begin{scope}
+    \clip[rounded corners=4.5mm] (\cvphotomarginvalue,\cvphotomarginvalue) rectangle (\cvcolumnrulexvalue,33.01);
+    \node[anchor=north west,inner sep=0pt] at (-5.85,0.80) {\includegraphics[width=67.53mm]{CV_picture_canva.png}};
+  \end{scope}
+
+  \node[anchor=north west,inner sep=0pt] at (\cvsidecolumnxvalue,\cvsidebarcontenttopvalue) {%
+    \begin{minipage}[t][\cvsidebarcontentheight][t]{\cvsidecolumnwidth}
+      \cvsidecontent
+    \end{minipage}};
+
+  \node[anchor=north west,inner sep=0pt] at (\cvmaincolumnxvalue,38.65) {%
+    \begin{minipage}[t][\cvmaincontentheight][t]{\cvmaincolumnwidth}
+      \cvmaincontent
+    \end{minipage}};
+\end{scope}
+\end{tikzpicture}
+\AddToShipoutPictureFG*{%
+  \AtPageUpperLeft{%
+    \put(\LenToUnit{\cvheadertextcenterxvalue mm},\LenToUnit{-\cvheadernameyvalue mm})
+      {\makebox(0,0)[t]{\textcolor{white}{\cvheadernamefont Fabio Vulpi}}}%
+    \put(\LenToUnit{\cvheadertextcenterxvalue mm},\LenToUnit{-\cvheadersubtitleyvalue mm})
+      {\makebox(0,0)[t]{\textcolor{white}{\cvheadersubtitlefont Avionics Systems Engineer \enspace\textbar\enspace UAV Integration \& Flight Control}}}%
+
+    \put(\LenToUnit{\cvheadercontactleftxvalue mm},\LenToUnit{-\cvheadercontactrowoneyvalue mm})
+      {\makebox(0,0)[l]{\headeritem{phone}{\href{tel:+393803485030}{\textcolor{white}{+39 380 348 5030}}}}}%
+    \put(\LenToUnit{\cvheadercontactcenterxvalue mm},\LenToUnit{-\cvheadercontactrowoneyvalue mm})
+      {\makebox(0,0){\headeritem{map-marker-alt}{\textcolor{white}{70124, Bari (BA), Italy}}}}%
+    \put(\LenToUnit{\cvheadercontactrightxvalue mm},\LenToUnit{-\cvheadercontactrowoneyvalue mm})
+      {\makebox(0,0)[r]{\headeritem{calendar-alt}{\textcolor{white}{21/12/1995}}}}%
+    \put(\LenToUnit{\cvheadercontactleftxvalue mm},\LenToUnit{-\cvheadercontactrowtwoyvalue mm})
+      {\makebox(0,0)[l]{\headeritem{linkedin}{\href{https://linkedin.com/in/fabio-vulpi}{\textcolor{white}{\underline{linkedin.com/in/fabio-vulpi}}}}}}%
+    \put(\LenToUnit{\cvheadercontactcenterxvalue mm},\LenToUnit{-\cvheadercontactrowtwoyvalue mm})
+      {\makebox(0,0){\headeritem{github}{\href{https://github.com/vulpi-f}{\textcolor{white}{\underline{github.com/vulpi-f}}}}}}%
+    \put(\LenToUnit{\cvheadercontactrightxvalue mm},\LenToUnit{-\cvheadercontactrowtwoyvalue mm})
+      {\makebox(0,0)[r]{\headeritem{envelope}{\href{mailto:vulpi.fabio@gmail.com}{\textcolor{white}{vulpi.fabio@gmail.com}}}}}%
+  }%
+}
+\end{document}

@@ -3,6 +3,7 @@
 \usepackage[paperwidth=210.079mm,paperheight=297.127mm,margin=0mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
 \usepackage[lf,p,scaled=0.96]{biolinum}
 \usepackage[lining,p]{montserrat}
 \usepackage{textcomp}
@@ -30,7 +31,8 @@
 \pdfpagewidth=210.079mm
 \pdfpageheight=297.127mm
 \hypersetup{
-  pdftitle={Fabio Vulpi - Curriculum Vitae},
+  pdftitle={Fabio Vulpi - Curriculum Vitae (IT)},
+  pdflang={it-IT},
   pdfauthor={Fabio Vulpi},
   colorlinks=true,urlcolor=cvteal,linkcolor=cvteal
 }
@@ -264,7 +266,9 @@
 \newcommand{\sans}{\fontfamily{Montserrat-LF}\selectfont}
 \renewcommand{\familydefault}{LinuxBiolinumT-LF}
 \newcommand{\wide}[1]{{\sans\bfseries\textls[180]{#1}}}
-\newcommand{\cvlink}[2]{\href{#1}{\textcolor{cvteal}{\underline{#2}}}}
+% Link underlines take no depth: descenders in a link (e.g. "Ingeniarius")
+% would otherwise push the following line down and break the main rhythm.
+\newcommand{\cvlink}[2]{\href{#1}{\raisebox{0pt}[\height][0pt]{\textcolor{cvteal}{\underline{#2}}}}}
 \newcommand{\cvheaderheightvalue}{36.10}
 \newcommand{\cvheadernameyvalue}{4.41}
 \newcommand{\cvheadernamefontsize}{27.4}
@@ -572,11 +576,19 @@
 
 \newcommand{\cveducationtitle}{\fontsize{12.4}{13.4}\selectfont\bfseries}
 \newcommand{\cvjobtitle}{\sans\fontsize{13.1}{15.0}\selectfont\bfseries\color{cvink}}
+% Optical trims for Biolinum-titled entries (education, certificates): their
+% strut is taller than the visible caps, so the gap after a divider looked
+% ~0.7pt larger and the title-to-institution gap ~0.8pt smaller than in the
+% Montserrat job entries.  \jobentry resets both to zero.
+\newcommand{\cventrytoptrim}{-0.70pt}
+\newcommand{\cventrytitletrim}{0.80pt}
 \newcommand{\entry}[6][\cveducationtitle]{%
+  \vspace{\cventrytoptrim}%
   \nointerlineskip
   \noindent
   {#1\strut #2}%
   \hfill{\fontsize{11.0}{12.0}\selectfont\strut #3}\par
+  \vspace{\cventrytitletrim}%
   \cvmaingap
   {\fontsize{11.0}{12.0}\selectfont\strut #4\textcolor{cvtext}{\ - #5}}\par
   \cvmaingap
@@ -584,7 +596,11 @@
 }
 
 \newcommand{\jobentry}[5]{%
+  \begingroup
+  \renewcommand{\cventrytoptrim}{0pt}%
+  \renewcommand{\cventrytitletrim}{0pt}%
   \entry[\cvjobtitle]{#1}{#2}{#3}{#4}{\cvitems #5\cvitemsend}%
+  \endgroup
 }
 
 \newcommand{\divider}{%
@@ -598,6 +614,7 @@
 \newcommand{\cvitemsend}{\end{itemize}}
 
 \newcommand{\certificateentry}[3]{%
+  \vspace{\cventrytoptrim}%
   \nointerlineskip
   \noindent{\fontsize{11.0}{12.0}\selectfont\strut #1}%
   \hfill{\fontsize{11.0}{12.0}\selectfont\strut #2}\par
@@ -610,49 +627,49 @@
 \newcommand{\cvsidecontent}{%
   \color{cvtext}
   \cvsidestartflowgap
-  \sideheading{PROFILE}
+  \sideheading{PROFILO}
   \vspace{\dimexpr\cvaboutheadingcontenttrim+\cvaboutheadingopticaltrim\relax}
   {\fontsize{\cvsidebodyfontsize}{\cvsidebodybaselineskip}\selectfont\raggedright
-  I integrate avionics and develop flight control software for UAV/UAS platforms. Background in ISO 26262 functional safety for automotive ECUs and robotics research (ROS, machine learning) with CNR-STIIMA.\par
-  I tackle new problems by asking the right questions and turning them into results with my team.\par}
+  Integro sistemi avionici e sviluppo software di controllo di volo per piattaforme UAV/UAS. Esperienza in functional safety ISO 26262 su centraline automotive e in ricerca robotica (ROS, machine learning) con CNR-STIIMA.\par
+  Affronto i problemi nuovi con le domande giuste e li trasformo in risultati con il team.\par}
 
   \cvsideflowgap
   \vspace{\cvskillsheadingtoptrim}
-  \sideheading{SKILLS}
+  \sideheading{COMPETENZE}
   \vspace{\cvskillsheadingcontenttrim}
-  \skillgroup{Avionics \& robotics}{%
+  \skillgroup{Avionica e robotica}{%
     \skilltable{ArduPilot \skillsep PX4\\
                 MAVLink   \skillsep QGroundControl\\
                 ROS       \skillsep Sensor fusion}}
   \cvsideflowgap
-  \skillgroup{Programming \& tools}{%
+  \skillgroup{Programmazione e strumenti}{%
     \skilltable[lcccr]{Python  \skillsep C/C++      \skillsep C\#\\
                        PyTorch \skillsep TensorFlow \skillsep scikit-learn\\
                        Git     \skillsep Arduino    \skillsep Linux}}
   \cvsideflowgap
-  \skillgroup{Safety \& systems}{%
+  \skillgroup{Safety e sistemi}{%
     \skilltable[lcccr]{ISO 26262 \skillsep HARA    \skillsep FMEA\\
                        AUTOSAR   \skillsep V-model \skillsep DOORS}}
   \cvsideflowgap
-  \skillgroup{Modeling \& simulation}{%
+  \skillgroup{Modellazione e simulazione}{%
     \skilltable{MATLAB   \skillsep Ansys Fluent\\
                 Simulink \skillsep Wolfram Mathematica}}
   \cvsideflowgap
-  \skillgroup{CAD \& electronics}{%
+  \skillgroup{CAD ed elettronica}{%
     \skilltable{AutoCAD    \skillsep Autodesk Inventor\\
                 SolidWorks \skillsep EAGLE}}
 
   \cvsideflowgap
   \vspace{\cvlanguagesheadingtoptrim}
-  \sideheading{LANGUAGES}
+  \sideheading{LINGUE}
   \vspace{\cvlanguagesheadingcontenttrim}
-  \languagelevel{Italian}{C2}
-  \languagelevel{English}{C1}
-  \languagelevel{German}{A2}
+  \languagelevel{Italiano}{C2}
+  \languagelevel{Inglese}{C1}
+  \languagelevel{Tedesco}{A2}
 
   \cvsidebeforepublicationsgap
   \vspace{\dimexpr\cvpublicationheadingtoptrim+\cvpublicationheadingopticaltoptrim\relax}
-  \pubheading{PUBLICATIONS}
+  \pubheading{PUBBLICAZIONI}
   \vspace{\dimexpr\cvpublicationheadingcontenttrim+\cvpublicationheadingopticalcontenttrim\relax}
   \publication{https://ieeexplore.ieee.org/document/9988271}{\pubicon}{Kalman Supervised Network for\pubbreak Improved Model Predictions.\pubstats{2022}{2}}
   \publication{https://www.sciencedirect.com/science/article/abs/pii/S016816992200727X}{\pubicon}{An RGB-D multi-view\pubbreak perspective for autonomous\pubbreak agricultural~robots.\pubstats{2022}{51}}
@@ -662,64 +679,67 @@
 }
 
 \newcommand{\cvmaincontent}{%
-  \mainsection{WORK EXPERIENCE}
-  \jobentry{Electro-Avionics Engineer}{02/2026 - current}
+  \mainsection{ESPERIENZA LAVORATIVA}
+  \jobentry{Ingegnere Elettro-Avionico}{02/2026 - in corso}
     {\cvlink{https://uas.srl/about-us/}{Unmanned Aero Systems s.r.l.}}
     {Brindisi (IT)}
-    {\item Size, select and integrate UAV avionics, including data links, servo actuators, inertial measurement units (IMUs) and onboard controllers.
-     \item Configure and tune UAV autopilots (PID loops) and develop custom flight control logic.
-     \item Customize ground control station (GCS) software for telemetry and mission management.
-     \item Validate flight software through SITL/HITL simulation and flight testing.}
+    {\item Dimensionamento, selezione e integrazione dell'avionica UAV: data link, servoattuatori, unità inerziali (IMU) e controllori di bordo.
+     \item Configurazione e taratura di autopiloti UAV (anelli PID) e sviluppo di logiche di controllo di volo dedicate.
+     \item Personalizzazione del software di stazione di terra (GCS) per telemetria e gestione missioni.
+     \item Validazione del software di volo con simulazioni SITL/HITL e prove di volo.}
   \divider
-  \jobentry{Experienced Consultant -- Functional Safety}{10/2024 - 02/2026}
+  \jobentry{Consulente Senior -- Functional Safety}{10/2024 - 02/2026}
     {\cvlink{https://www.amaris.com/}{Amaris Consulting}}
-    {Turin (IT)}
-    {\item Led HARA and FMEA reviews, derived ASIL ratings and safety goals, and validated vehicle safety requirements against ISO 26262:2018.
-     \item Helped define functional safety concepts and Development Interface Agreements (DIAs) with suppliers.}
+    {Torino (IT)}
+    {\item Guida delle analisi HARA e FMEA, definizione di ASIL e safety goal, validazione dei requisiti di sicurezza del veicolo secondo ISO 26262:2018.
+     \item Definizione dei functional safety concept e dei Development Interface Agreement (DIA) con i fornitori.}
   \divider
   \jobentry{Software System Engineer}{01/2023 - 10/2024}
     {\cvlink{https://www.bosch.it/}{Bosch CVIT}}
     {Bari (IT)}
-    {\item Applied ISO 26262 and the V-model to AUTOSAR embedded software for engine control units (ECU) and battery management systems (BMS) for light- and heavy-duty diesel and electric vehicles.
-     \item Developed machine learning features for passive keyless entry and gesture-based trunk release using signal processing and device tracking.}
+    {\item Applicazione di ISO 26262 e V-model al software embedded AUTOSAR di centraline motore (ECU) e sistemi di gestione batteria (BMS) per veicoli diesel ed elettrici, leggeri e pesanti.
+     \item Sviluppo di funzioni di machine learning per accesso keyless passivo e apertura del bagagliaio con gesti, tramite elaborazione dei segnali e localizzazione dei dispositivi.}
   \divider
   \jobentry{Software Automation Engineer}{11/2022 - 01/2023}
     {\cvlink{https://www.linksmt.it/}{Links Management \& Technology}}
     {Bari (IT)}
-    {\item Developed a Gaussian mixture model for anomaly detection in large-scale lighting systems.
-     \item Analyzed system-wide trends in Python and managed code with Git/GitHub.}
+    {\item Modello a misture gaussiane per rilevare anomalie in impianti di illuminazione su larga scala.
+     \item Analisi dei trend di sistema in Python e gestione del codice con Git/GitHub.}
 
   \cvmainsectionflowgap
-  \mainsection{EDUCATION}
-  \entry{Ph.D. in Mechanical Engineering and Management}{11/2019 - 04/2023}
-    {\cvlink{https://www.poliba.it/}{Polytechnic of Bari}}
+  \mainsection{FORMAZIONE}
+  \entry{Dottorato di Ricerca in Ingegneria Meccanica e Gestionale}{11/2019 - 04/2023}
+    {\cvlink{https://www.poliba.it/}{Politecnico di Bari}}
     {Bari (IT)}
-    {Led hardware and software development for three EU robotics projects with \cvlink{https://www.stiima.cnr.it/}{CNR-STIIMA}.
+    {Responsabile dello sviluppo hardware e software in tre progetti europei di robotica con \cvlink{https://www.stiima.cnr.it/}{CNR-STIIMA}.
     \cvitems
-      \item \cvlink{https://www.ade-project.eu/}{ADE} -- Trained deep learning models (CNN, RNN) to classify terrain from rover sensor data.
-      \item \cvlink{https://www.atlas-h2020.eu/}{ATLAS} -- Fused RGB-D, IMU and RTK GPS data in ROS to map agricultural fields in 3D.
-      \item \cvlink{https://antonio-project.eu/}{ANTONIO} -- Processed signals and images for robotic crop monitoring.
+      \item \cvlink{https://www.ade-project.eu/}{ADE} -- Modelli di deep learning (CNN, RNN) per classificare il terreno dai dati sensoriali di un rover.
+      \item \cvlink{https://www.atlas-h2020.eu/}{ATLAS} -- Fusione di dati RGB-D, IMU e GPS RTK in ROS per la mappatura 3D di campi agricoli.
+      \item \cvlink{https://antonio-project.eu/}{ANTONIO} -- Elaborazione di segnali e immagini per il monitoraggio robotico delle colture.
     \cvitemsend}
   \divider
-  \entry{Master of Science in Mechanical Engineering}{10/2017 - 10/2019}
-    {\cvlink{https://www.nyu.edu/}{NYU Tandon}\textcolor{cvtext}{\ - New York (US), GPA 3.952/4}\hfill \cvlink{https://www.poliba.it/}{Polytechnic of Bari}}
-    {Bari (IT), 110/110 with honors}
-    {Double degree with a Mechatronics and Robotics track in Bari. Designed a wearable inertial sensor system and developed calibration algorithms to measure upper-limb range of motion.}
+  \entry{Laurea Magistrale in Ingegneria Meccanica}{10/2017 - 10/2019}
+    {\cvlink{https://www.nyu.edu/}{NYU Tandon}\textcolor{cvtext}{\ - New York (US), GPA 3.952/4}\hfill \cvlink{https://www.poliba.it/}{Politecnico di Bari}}
+    {Bari (IT), 110/110 e lode}
+    {Doppio titolo, indirizzo Meccatronica e Robotica a Bari. Progettazione di un sistema di sensori inerziali indossabili e di algoritmi di calibrazione per misurare la mobilità dell'arto superiore.}
   \divider
-  \entry{Bachelor's Degree in Mechanical Engineering}{07/2014 - 07/2017}
-    {\cvlink{https://www.poliba.it/}{Polytechnic of Bari}}
+  \entry{Laurea Triennale in Ingegneria Meccanica}{07/2014 - 07/2017}
+    {\cvlink{https://www.poliba.it/}{Politecnico di Bari}}
     {Bari (IT)\hfill 109/110}
-    {Modeled and simulated the nonlinear dynamics of oscillators with a bistable potential.}
+    {Modellazione e simulazione della dinamica non lineare di oscillatori a potenziale bistabile.}
 
   \cvmainsectionflowgap
-  \mainsection{CERTIFICATES}
+  \mainsection{CERTIFICAZIONI}
   \certificateentry{\cvlink{https://www.micropilot.com/}{MicroPilot}\textcolor{cvtext}{\ - Autopilot Training Program}}
-    {Certificate of Completion - 02/2026}
-    {Five-day course: autopilot installation and checkout, HORIZONmp GCS configuration, feedback gain tuning and flight testing with a small UAV.}
+    {Attestato di completamento - 02/2026}
+    {Corso di cinque giorni: installazione e verifica dell'autopilota, configurazione della GCS HORIZONmp, taratura dei guadagni e prove di volo con un piccolo UAV.}
   \divider
   \certificateentry{\cvlink{https://www.ingeniarius.pt/}{Ingeniarius Ltd}\textcolor{cvtext}{\ - Porto (PT)}}
-    {RobotCraft First Place Award - 08/2022}
-    {Built an autonomous maze-solving robot with my team using ROS, LiDAR SLAM and Arduino motor control. Implemented real-time mapping and path planning in C++ and Python.}
+    {RobotCraft, primo premio - 08/2022}
+    {Robot autonomo per la risoluzione di labirinti realizzato in team con ROS, SLAM LiDAR e controllo motori Arduino. Mappatura in tempo reale e pianificazione del percorso in C++ e Python.}
+  \divider
+  \certificateentry{\cvlink{https://www.poliba.it/}{Politecnico di Bari}\textcolor{cvtext}{\ - Esame di Stato}}
+    {Abilitazione a Ingegnere Industriale - 2019}{}
 }
 
 \makeatother
@@ -760,7 +780,7 @@
     \put(\LenToUnit{\cvheadertextcenterxvalue mm},\LenToUnit{-\cvheadernameyvalue mm})
       {\makebox(0,0)[t]{\textcolor{white}{\cvheadernamefont Fabio Vulpi}}}%
     \put(\LenToUnit{\cvheadertextcenterxvalue mm},\LenToUnit{-\cvheadersubtitleyvalue mm})
-      {\makebox(0,0)[t]{\textcolor{white}{\cvheadersubtitlefont Avionics Systems Engineer \enspace\textbar\enspace UAV Integration \& Flight Control}}}%
+      {\makebox(0,0)[t]{\textcolor{white}{\cvheadersubtitlefont Ingegnere Avionico \enspace\textbar\enspace Integrazione e Controllo di Volo UAV}}}%
 
     \put(\LenToUnit{\cvheadercontactleftxvalue mm},\LenToUnit{-\cvheadercontactrowoneyvalue mm})
       {\makebox(0,0)[l]{\headeritem{phone}{\href{tel:+393803485030}{\textcolor{white}{+39 380 348 5030}}}}}%

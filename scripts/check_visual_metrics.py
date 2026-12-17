@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Validate CV visual-layout metrics emitted by cv.tex.
+"""Validate CV visual-layout metrics emitted by cv_eng.tex.
 
 Run after a LaTeX build, for example:
-  latexmk -pdf -g -interaction=nonstopmode cv.tex
-  python3 scripts/check_visual_metrics.py cv.log
+  latexmk -pdf -g -interaction=nonstopmode cv_eng.tex
+  python3 scripts/check_visual_metrics.py cv_eng.log
 """
 from __future__ import annotations
 
@@ -58,7 +58,7 @@ def require(metrics: dict[str, list[float]], name: str) -> list[float]:
 
 
 def main() -> int:
-    log_path = Path(sys.argv[1] if len(sys.argv) > 1 else "cv.log")
+    log_path = Path(sys.argv[1] if len(sys.argv) > 1 else "cv_eng.log")
     if not log_path.exists():
         raise SystemExit(f"log file not found: {log_path}")
 
