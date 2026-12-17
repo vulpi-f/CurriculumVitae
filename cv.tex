@@ -171,7 +171,7 @@
 % - The remaining \cvside... and \cvskill... constants tune sidebar micro-gaps.
 \newcommand{\cvsidebeforepublicationsgap}{\cvsideflowgap}
 \newcommand{\cvsideheadingcontentgap}{\cvsidegap}
-\newcommand{\cvsidepublicationgapfactor}{1.08}
+\newcommand{\cvsidepublicationgapfactor}{1.00}
 \newcommand{\cvsidebodyfontsize}{10.15}
 \newcommand{\cvsidebodybaselineskip}{12.75}
 \newcommand{\cvskillbodybaselineskip}{12.2}
@@ -181,6 +181,16 @@
 \newcommand{\cvaboutheadingcontenttrim}{-1.10mm}
 \newcommand{\cvpublicationheadingtoptrim}{1.15mm}
 \newcommand{\cvpublicationheadingcontenttrim}{-2.15mm}
+% Optical trims: each sidebar block boundary (heading->content,
+% content->heading, skill group->skill group, publication->publication)
+% shows the same visible whitespace in the rendered page.
+\newcommand{\cvaboutheadingopticaltrim}{-1.40pt}
+\newcommand{\cvskillsheadingtoptrim}{0.80pt}
+\newcommand{\cvskillsheadingcontenttrim}{-3.30pt}
+\newcommand{\cvlanguagesheadingtoptrim}{0.70pt}
+\newcommand{\cvlanguagesheadingcontenttrim}{-4.10pt}
+\newcommand{\cvpublicationheadingopticaltoptrim}{-2.40pt}
+\newcommand{\cvpublicationheadingopticalcontenttrim}{-3.40pt}
 \newcommand{\cvskillgroupvspace}{\vspace{0.65mm}}
 \newcommand{\cvthinrulewidth}{0.42pt}
 \newsavebox{\cvskilltablebox}
@@ -601,12 +611,15 @@
   \color{cvtext}
   \cvsidestartflowgap
   \sideheading{PROFILE}
-  \vspace{\cvaboutheadingcontenttrim}
+  \vspace{\dimexpr\cvaboutheadingcontenttrim+\cvaboutheadingopticaltrim\relax}
   {\fontsize{\cvsidebodyfontsize}{\cvsidebodybaselineskip}\selectfont\raggedright
-  I integrate avionics and develop flight control software for UAV/UAS platforms. Background in ISO 26262 functional safety for automotive ECUs and robotics research (ROS, machine learning) with CNR-STIIMA.\par}
+  I integrate avionics and develop flight control software for UAV/UAS platforms. Background in ISO 26262 functional safety for automotive ECUs and robotics research (ROS, machine learning) with CNR-STIIMA.\par
+  I tackle new problems by asking the right questions and turning them into results with my team.\par}
 
   \cvsideflowgap
+  \vspace{\cvskillsheadingtoptrim}
   \sideheading{SKILLS}
+  \vspace{\cvskillsheadingcontenttrim}
   \skillgroup{Avionics \& robotics}{%
     \skilltable{ArduPilot \skillsep PX4\\
                 MAVLink   \skillsep QGroundControl\\
@@ -630,15 +643,17 @@
                 SolidWorks \skillsep EAGLE}}
 
   \cvsideflowgap
+  \vspace{\cvlanguagesheadingtoptrim}
   \sideheading{LANGUAGES}
+  \vspace{\cvlanguagesheadingcontenttrim}
   \languagelevel{Italian}{C2}
   \languagelevel{English}{C1}
   \languagelevel{German}{A2}
 
   \cvsidebeforepublicationsgap
-  \vspace{\cvpublicationheadingtoptrim}
+  \vspace{\dimexpr\cvpublicationheadingtoptrim+\cvpublicationheadingopticaltoptrim\relax}
   \pubheading{PUBLICATIONS}
-  \vspace{\cvpublicationheadingcontenttrim}
+  \vspace{\dimexpr\cvpublicationheadingcontenttrim+\cvpublicationheadingopticalcontenttrim\relax}
   \publication{https://ieeexplore.ieee.org/document/9988271}{\pubicon}{Kalman Supervised Network for\pubbreak Improved Model Predictions.\pubstats{2}}
   \publication{https://www.sciencedirect.com/science/article/abs/pii/S016816992200727X}{\pubicon}{An RGB-D multi-view\pubbreak perspective for autonomous\pubbreak agricultural robots.\pubstats{51}}
   \publication{https://onlinelibrary.wiley.com/doi/abs/10.1002/rob.22054}{\pubicon}{On the role of feature and\pubbreak signal selection for terrain\pubbreak learning in planetary\pubbreak exploration robots.\pubstats{41}}
